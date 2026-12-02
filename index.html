@@ -6,7 +6,7 @@
   <title>samantha cho</title>
   <link rel="stylesheet" href="https://use.typekit.net/tfd3zvu.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261127g">
+  <link rel="stylesheet" href="style.css?v=20261201d">
   <!-- apply the saved background colourway before anything paints (see "Colourways" in script.js) -->
   <script>try { document.documentElement.dataset.colourway = localStorage.getItem("colourway") || "aquarium"; } catch (e) { document.documentElement.dataset.colourway = "aquarium"; }</script>
 </head>
@@ -716,16 +716,14 @@
   <!-- ===================== project: kove ===================== -->
   <div class="view view--project" id="kove-view" data-title="kove" hidden>
     <main class="case">
-      <!-- full-screen shot of the finished set; the name sits in the empty white space top-left -->
+      <!-- full-screen shot of the finished set (widened at the sides to fill wide screens); the logo sits in the empty space top-right -->
       <header class="case-hero case-hero--light">
-        <img class="case-hero-img" src="assets/kove-hero.webp" alt="The finished kove sets in pale wood: three groups of a knife, fork and spoon with plump, curving handles, lined up diagonally on a white surface" width="2400" height="1800" decoding="async">
+        <img class="case-hero-img" src="assets/kove-hero-top.webp" alt="The finished kove sets in pale wood, seen from above: three groups of a fork, knife and spoon with plump, curving handles, laid out on a grey backdrop" width="4320" height="1800" decoding="async">
         <h1 class="case-logo kove-logo"><img src="assets/kove-logo.webp" alt="kove" width="1200" height="509" decoding="async"></h1>
       </header>
 
       <!-- the story, on a white sheet like the work page -->
       <div class="case-sheet case-sheet--spill">
-        <!-- cut-out of the top-down shot: hangs over the bottom of the hero and spills onto the sheet -->
-        <img class="kove-spill" src="assets/kove-cutout-set.webp" alt="" aria-hidden="true" width="979" height="1500" decoding="async">
         <section class="case-intro" data-reveal>
           <span class="case-num">02</span>
           <div>
@@ -982,9 +980,16 @@
         <!-- final: the finished set, full-screen like the hero -->
         <section class="case-section case-final">
           <h2 class="case-heading vp" data-from="700" data-to="900" data-radius="140" data-pull="0.05">final</h2>
-          <figure class="final-shot" data-reveal>
-            <img src="assets/kove-hero.webp" alt="The finished kove sets in pale wood, three groups of knife, fork and spoon lined up diagonally on a white surface" width="2400" height="1800" loading="lazy" decoding="async">
+          <figure class="final-shot final-shot--kove" data-reveal>
+            <img src="assets/kove-hero-2.webp" alt="A kove fork, knife and spoon in pale wood, laid out on a soft grey backdrop" width="4319" height="1800" loading="lazy" decoding="async">
           </figure>
+          <!-- the set in use, at a real dining table -->
+          <div class="kcontext">
+            <button class="sketch-paper" type="button" data-zoom data-reveal aria-label="Enlarge: the place settings from above"><img src="assets/kove-context-table.webp" alt="Looking down on a dark wooden dining table set for two: green plates, each with a kove fork, knife and spoon beside it" width="2400" height="1600" loading="lazy" decoding="async"></button>
+            <button class="sketch-paper" type="button" data-zoom data-reveal aria-label="Enlarge: the table set for two"><img src="assets/kove-context-room.webp" alt="A dark wooden dining table by a window, set for two with green plates and the pale kove fork, knife and spoon at each place" width="2400" height="1600" loading="lazy" decoding="async"></button>
+            <button class="sketch-paper" type="button" data-zoom data-reveal aria-label="Enlarge: reaching for the fork"><img src="assets/kove-context-hand.webp" alt="Someone seated at the table reaches for the kove fork beside a green plate, with the spoon and knife on the other side" width="1600" height="1067" loading="lazy" decoding="async"></button>
+            <button class="sketch-paper" type="button" data-zoom data-reveal aria-label="Enlarge: a cat eyeing the place setting"><img src="assets/kove-context-cat.webp" alt="A calico cat peeks over the table edge at a green plate with the kove spoon, knife and fork" width="1600" height="1067" loading="lazy" decoding="async"></button>
+          </div>
         </section>
 
         <!-- end of the page: back to the grid, or on to the next project -->

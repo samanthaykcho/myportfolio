@@ -1744,6 +1744,22 @@ figure.split-img img { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.14)); }  
   object-fit: cover;
   object-position: 50% 45%;
 }
+/* kove final: the backdrop is widened to 2.4:1 with the pieces centred, so on any
+   screen wider than that the sides trim, never the pieces. Phones: a squarer frame. */
+.final-shot--kove img { object-position: 50% 50%; }
+@media (max-width: 720px) { .final-shot.final-shot--kove { height: 90vw; } }
+/* kove: the set in use, a 2×2 of shots under the final photo */
+.kcontext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+  padding: 8vh 0 10vh;
+}
+.kcontext .sketch-paper:nth-child(2n) { transition-delay: 100ms; }
+.kcontext img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) {
+  .kcontext { grid-template-columns: 1fr; gap: 3vw; padding: 5vh 0 6vh; }
+}
 /* the end bar sits right under the photo, so the sheet needs no extra bottom padding */
 .case-sheet:has(.case-end) { padding-bottom: 0; }
 
@@ -2160,18 +2176,28 @@ figure.split-img img { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.14)); }  
   opacity: 0.62;
 }
 
-/* ---- kove hero: light photo; Sam's colourful logo sits in the empty table top-left ---- */
-.case-hero--light { background: #e9e6df; }
+/* ---- kove hero: top-down shot of the set, its backdrop widened to 2.4:1 so it
+   fills even ultra-wide screens; Sam's colourful logo sits in the empty backdrop
+   top-right. Placed in the photo's own coordinates (W = the image's on-screen
+   width under object-fit: cover, centred) so it stays in that gap at any size. ---- */
+.case-hero--light {
+  --hh: max(100vh, 520px);
+  --W: max(100vw, calc(var(--hh) * 2.4));
+  background: #cdcbcf;
+}
 .case-hero--light .case-hero-img { object-position: 50% 50%; }
 .kove-logo {
-  left: 7vw;
+  left: calc(50% + 0.06 * var(--W));
   right: auto;
-  top: max(13vh, 6rem);
-  width: min(28vw, 44vh, 520px);   /* kept clear of the first spoon on wide screens */
+  top: calc(var(--hh) / 2 - 0.1396 * var(--W));
+  width: calc(0.1866 * var(--W));
   margin: 0;
 }
-@media (max-width: 760px) {
-  .kove-logo { width: 52vw; top: 12vh; }
+/* phones: a shorter hero showing the whole square photo, with room above it for the nav */
+@media (max-width: 720px) {
+  .case-hero--light { --hh: 100vw; --W: 240vw; height: calc(var(--hh) + 64px); min-height: 0; }
+  .case-hero--light .case-hero-img { inset: auto; bottom: 0; left: 50%; width: var(--W); height: var(--hh); transform: translateX(-50%); }
+  .kove-logo { left: 54vw; top: calc(64px + 15vw); width: 41vw; }
 }
 /* ---- nimi hero: blue render, so the name is white rounded text in the empty sky ---- */
 /* the render's bottom white band is transparent (only the strap is left), so the
