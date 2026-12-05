@@ -1051,3 +1051,134 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") caseIndexes.forEach((ix) => setIndexOpen(ix, false));
 });
+
+/* ---------- First-open intro ----------
+   The <head> adds .hm-intro when the site opens on the title page (that hides the words).
+   Once the drawings have loaded, the name writes itself: hw-name-time.webp holds, for each
+   bit of ink, when it appeared in Sam's screen recording (bright = early), and an SVG
+   filter turns "everything written before now" into the mask over her drawing.
+   Then both classes go, so going back home later doesn't replay it. */
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains("hm-intro")) return;
+  const funcs = document.querySelectorAll("#write-f feFuncR, #write-f feFuncG, #write-f feFuncB");
+  const SOFT = 40;          // edge softness of the wet tip: higher = crisper
+  const WRITE_MS = 1300;
+  const ease = (t) => t;   // her own pace: the timing map holds her hand's rhythm (pen lifts cut out)
+  const setProgress = (p) => {
+    // a pixel shows once p passes its time; run slightly past 1 so the last ink is solid
+    const b = String(-SOFT * (1 - p * (1 + 1 / SOFT)));
+    funcs.forEach((f) => f.setAttribute("intercept", b));
+  };
+  setProgress(0);
+  let started = false;
+  const go = () => {
+    if (started) return;
+    started = true;
+    root.classList.add("hm-intro-go");
+    const t0 = performance.now() + 100;
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / WRITE_MS));
+      setProgress(ease(t));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    setTimeout(() => root.classList.remove("hm-intro", "hm-intro-go"), 2300);
+  };
+  const load = (src) => new Promise((done) => { const im = new Image(); im.onload = im.onerror = done; im.src = src; });
+  Promise.all([load("assets/hw-name.webp"), load("assets/hw-name-time.webp?v=2")]).then(go);
+  setTimeout(go, 2500);   // never leave the title page blank
+})();
+
+// ---------- Talking sea floor ----------
+// clicking the rock or the seaweed (.sb-talk) makes it wobble and say its next line
+// (lines live in data-lines, split by "|", and cycle). With data-after-line="n",
+// line n swaps the drawing to its .hw-after version (the seaweed's fish), which
+// stays a second longer than the bubble.
+const SAY_MS = 1800, AFTER_MS = 1000;
+document.querySelectorAll(".sb-talk").forEach((el) => {
+  const say = el.querySelector(".rock-say");
+  const LINES = el.dataset.lines.split("|");
+  const afterLine = el.dataset.afterLine === undefined ? -1 : Number(el.dataset.afterLine);
+  let n = 0, timer, afterTimer;
+  el.addEventListener("click", () => {
+    const line = n;
+    say.textContent = LINES[line];
+    n = (n + 1) % LINES.length;
+    clearTimeout(timer); clearTimeout(afterTimer);
+    el.classList.remove("after");
+    el.classList.remove("wobble"); void el.offsetWidth; el.classList.add("wobble");
+    say.classList.add("show");
+    if (line === afterLine) {
+      el.classList.add("after");
+      afterTimer = setTimeout(() => el.classList.remove("after"), SAY_MS + AFTER_MS);
+    }
+    timer = setTimeout(() => say.classList.remove("show"), SAY_MS);
+  });
+});
+
+// the starfish spins when clicked (restarts if clicked mid-spin)
+document.querySelectorAll(".sb-star").forEach((star) => {
+  star.addEventListener("click", () => {
+    star.classList.remove("spin"); void star.offsetWidth; star.classList.add("spin");
+  });
+  star.addEventListener("animationend", () => star.classList.remove("spin"));
+});
+
+// ---------- Magnifying glass (kove form analysis board) ----------
+// Mouse: click the board and the cursor turns into a lens showing the big
+// version underneath; scrolling changes how close it looks; clicking again, Esc
+// or leaving the board puts it away. Touch: a tap opens the big version in the lightbox.
+document.querySelectorAll(".kboard-pic").forEach((pic) => {
+  const lens = pic.querySelector(".mag-lens");
+  const big = pic.dataset.big;
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let on = false, zoom = 1.8, px = 0, py = 0, loaded = false;
+  const load = () => { if (!loaded) { loaded = true; new Image().src = big; lens.style.backgroundImage = `url("${big}")`; } };
+  pic.addEventListener("pointerenter", () => { if (fine.matches) load(); });
+
+  const place = () => {
+    const w = pic.clientWidth, h = pic.clientHeight, L = lens.offsetWidth;
+    lens.style.transform = `translate(${px}px, ${py}px)`;
+    lens.style.backgroundSize = `${w * zoom}px ${h * zoom}px`;
+    lens.style.backgroundPosition = `${L / 2 - px * zoom}px ${L / 2 - py * zoom}px`;
+  };
+  const setOn = (v) => {
+    on = v;
+    pic.classList.toggle("magnifying", v);
+    lens.classList.toggle("on", v);
+    document.documentElement.classList.toggle("mag-on", v);
+    if (v) pic.setAttribute("data-lenis-prevent", ""); else pic.removeAttribute("data-lenis-prevent");
+  };
+
+  pic.addEventListener("click", (e) => {
+    if (!fine.matches || e.pointerType === "touch") {   // touch: open it full screen
+      const img = document.createElement("img");
+      img.className = "lightbox-img";
+      img.src = big;
+      img.alt = pic.querySelector("img").alt;
+      openLightbox(img, pic);
+      return;
+    }
+    load();
+    const r = pic.getBoundingClientRect();
+    px = e.clientX - r.left; py = e.clientY - r.top;
+    if (e.detail === 0) { px = r.width / 2; py = r.height / 2; }   // keyboard: start in the middle
+    place();
+    setOn(!on);
+  });
+  pic.addEventListener("pointermove", (e) => {
+    if (!on) return;
+    const r = pic.getBoundingClientRect();
+    px = e.clientX - r.left; py = e.clientY - r.top;
+    place();
+  });
+  pic.addEventListener("pointerleave", () => { if (on) setOn(false); });
+  pic.addEventListener("wheel", (e) => {
+    if (!on) return;
+    e.preventDefault();
+    zoom = Math.min(4, Math.max(1.3, zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
+    place();
+  }, { passive: false });
+  document.addEventListener("keydown", (e) => { if (on && e.key === "Escape") setOn(false); });
+});

@@ -218,6 +218,25 @@ html.has-cursor textarea { cursor: text !important; }
   padding: 22vh 0 0;
 }
 
+/* the little credit line at the very bottom of every page */
+.made-with {
+  margin: 0 auto;
+  padding: 0 0 2rem;
+  width: min(1100px, 86vw);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  opacity: 0.45;
+}
+/* on the about page it sits inside the grid: span both columns instead of widening the photo one */
+.about > .made-with {
+  grid-column: 1 / -1;
+  width: auto;
+  margin-top: 4rem;
+}
+.case-end + .made-with { margin-top: -3rem; }   /* tuck it up under the end bar */
+
 /* bottom of the work page: where the nav ends up */
 .foot {
   width: min(1100px, 86vw);
@@ -2128,7 +2147,7 @@ figure.split-img img { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.14)); }  
   margin: 0 auto;
   width: min(1000px, 100%);
   display: grid;
-  grid-template-columns: 1.314fr 0.73fr 1.322fr;
+  grid-template-columns: 1.273fr 0.73fr 1.322fr;
   column-gap: 2vw;
   align-items: end;
 }
@@ -2183,21 +2202,22 @@ figure.split-img img { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.14)); }  
 .case-hero--light {
   --hh: max(100vh, 520px);
   --W: max(100vw, calc(var(--hh) * 2.4));
-  background: #cdcbcf;
+  background: #f7f7f7;
 }
 .case-hero--light .case-hero-img { object-position: 50% 50%; }
 .kove-logo {
-  left: calc(50% + 0.06 * var(--W));
+  /* centred just beyond where the three pieces point: 63.5% across, 30% down the image */
+  left: calc(50% + 0.0417 * var(--W));
   right: auto;
-  top: calc(var(--hh) / 2 - 0.1396 * var(--W));
+  top: calc(var(--hh) / 2 - 0.1229 * var(--W));
   width: calc(0.1866 * var(--W));
   margin: 0;
 }
-/* phones: a shorter hero showing the whole square photo, with room above it for the nav */
+/* phones: a shorter hero showing the whole photo (its unwidened middle, 62.5% of the image), with room above it for the nav */
 @media (max-width: 720px) {
-  .case-hero--light { --hh: 100vw; --W: 240vw; height: calc(var(--hh) + 64px); min-height: 0; }
+  .case-hero--light { --W: 160vw; --hh: calc(var(--W) / 2.4); height: calc(var(--hh) + 64px); min-height: 0; }
   .case-hero--light .case-hero-img { inset: auto; bottom: 0; left: 50%; width: var(--W); height: var(--hh); transform: translateX(-50%); }
-  .kove-logo { left: 54vw; top: calc(64px + 15vw); width: 41vw; }
+  .kove-logo { top: calc(64px + var(--hh) / 2 - 0.1229 * var(--W)); }
 }
 /* ---- nimi hero: blue render, so the name is white rounded text in the empty sky ---- */
 /* the render's bottom white band is transparent (only the strap is left), so the
@@ -2444,3 +2464,204 @@ figure.split-img img { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.14)); }  
   .name-role { white-space: nowrap; font-size: 0.78rem; padding: 0.25rem 0.7rem; }
   .name-plus { font-size: 2.2rem; }
 }
+
+
+/* =====================================================================
+   Homepage revamp (2026-12-04), from Sam's sketches: handwritten title
+   page, three cards in a row, a sea-floor footer. Her drawings are
+   assets/hw-*.webp (two frames stacked; see .hw). Sits last so it wins
+   over the older work-grid and footer rules above.
+   ===================================================================== */
+
+/* hero: role above, big name, tagline, then the links in a row */
+.lockup--mock { text-align: center; }
+.hm-role { font-size: max(0.2em, 0.9rem); font-weight: 500; letter-spacing: 0.02em; margin-bottom: 0.25em; opacity: 0.9; }
+.hm-name { text-transform: uppercase; letter-spacing: 0.01em; }
+.lockup--mock .tagline { margin-top: 0.2em; font-size: max(0.2em, 0.9rem); }
+.hm-nav { display: flex; justify-content: space-between; gap: 2rem; margin: 0.2em auto 0; width: 86%; font-size: max(0.2em, 0.95rem); }
+.hm-nav a { color: inherit; text-decoration: none; padding: 0.3rem 0.2rem; }
+/* the top bar's links aren't needed on the title page: they live in the hero now */
+body:has(#home-view:not([hidden])) .nav > a { display: none; }
+
+/* work: three square cards in a row */
+.contents { padding-top: 18vh; }
+.projects { width: min(1300px, 88vw); grid-template-columns: repeat(3, 1fr); column-gap: 7vw; }
+.projects > .project { margin-top: 0 !important; }   /* no zig-zag: one even row */
+.frame { position: relative; }
+/* number + name: smaller, sitting right on the photo's top edge */
+.projects .head { font-size: clamp(1.1rem, 1.6vw, 1.6rem); margin-bottom: 0.3rem; align-items: baseline; }
+/* solo / group: a pill overlapping the middle of the photo's top edge */
+.tab {
+  position: absolute; z-index: 4;
+  left: 50%; top: 0;
+  translate: -50% -50%;
+  padding: 0.34em 0.9em;
+  background: #fff; color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1;
+  white-space: nowrap;
+}
+.desc { margin-top: 1.3rem; }
+
+/* footer: a sea floor with seaweed, a rock and a starfish */
+.seabed { width: min(1300px, 88vw); margin: 24vh auto 0; padding-bottom: 2.4rem; }
+.seabed-floor { position: relative; height: 0; border-top: 2px solid var(--ink); }
+.seabed-row { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 1.6rem; }
+.sb-name { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: clamp(1rem, 1.4vw, 1.3rem); }
+.sb-nav { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.sb-nav a { color: inherit; text-decoration: none; }
+.seabed + .made-with { margin-top: 3rem; }
+
+/* Sam's handwriting: each image holds two drawings stacked; flipping between them
+   twice a second gives the hand-drawn wiggle from her videos */
+.hw { display: inline-block; position: relative; overflow: hidden; aspect-ratio: var(--ar); vertical-align: middle; }
+.hw img { position: absolute; left: 0; top: 0; width: 100%; height: 200%; animation: boil 1s steps(1, end) infinite; animation-delay: var(--d, 0s); }
+@keyframes boil { 0% { transform: translateY(0); } 50% { transform: translateY(-50%); } 100% { transform: translateY(-50%); } }
+.hero .hw img { filter: brightness(0) invert(1); }        /* white ink over the water */
+.hw--s { width: calc(var(--w) * clamp(0.4px, 0.042vw, 0.7px)); }   /* small words, all at the same hand size */
+/* links: all the same height, so the words read at one size however they were drawn */
+.hw--link { height: clamp(1.5rem, 2.3vw, 2.3rem); width: auto; }
+.seabed .hw--link { height: clamp(1.3rem, 1.7vw, 1.7rem); }
+.hw--name { width: clamp(300px, 60vw, 1050px); }
+.hw--foot { width: clamp(150px, 15vw, 230px); }
+.hm-name { margin: -0.12em 0 0; line-height: 0; }   /* tucked up close under the role line */
+.hm-role { margin-bottom: 0; line-height: 0; }
+.hm-nav { align-items: center; }
+.hm-nav a { transition: transform 300ms var(--ease-out); }
+.hm-nav a:hover { transform: translateY(-3px); }
+.sb-name { line-height: 0; }
+.sb-nav { gap: 0.1rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .hm-nav { width: 100%; gap: 0.8rem; }
+  .projects { grid-template-columns: 1fr; row-gap: 10vh; width: 80vw; }
+}
+
+/* sea floor: line pieces with gaps; the seaweed and rock cross the line */
+.seabed-floor { display: flex; align-items: center; height: 0; border-top: 0; }
+.sb-line { height: 2px; background: var(--ink); border-radius: 2px; }
+.sb-line--1 { flex: 0 0 24%; }
+.sb-line--2 { flex: 1 1 auto; }
+.sb-line--3 { flex: 0 0 28%; }
+.sb-weed, .sb-rock { flex: none; margin: 0 12px; }
+.sb-weed { width: clamp(56px, 5vw, 76px); translate: 0 -27%; }   /* base dips just below the line */
+.sb-rock { width: clamp(96px, 9vw, 140px); translate: 0 -8%; }   /* the line meets it a little below halfway */
+.seabed-floor .sb-star { position: absolute; left: 44%; top: 34px; width: clamp(40px, 3.6vw, 54px); }
+@media (max-width: 720px) {
+  .seabed-floor .sb-star { left: 50%; top: 40px; }
+  .sb-weed, .sb-rock { margin: 0 6px; }
+  .sb-line--1, .sb-line--2, .sb-line--3 { flex: 1 1 0; }
+}
+
+/* the title page scrolls away normally (no longer stays put under the sheet) */
+.hero--mock { position: relative; }
+.hero--mock ~ .contents { margin-top: 0; }
+/* nimi: the strap no longer pokes out of the top of its frame (cut at the frame's top edge:
+   18.519% of the frame / 143.117% cut-out width) */
+.cutout--nimi { clip-path: inset(12.94% 0 0 0); }
+@media (hover: hover) and (pointer: fine) {
+  .project.in:hover .cutout--nimi { transform: translate(-6px, -6px); }   /* lifts with the photo, so the cut edge stays hidden */
+}
+
+/* First-open intro (only when the site opens on the title page; script.js starts it once
+   the drawings have loaded, then removes both classes so it never replays):
+   the name writes itself in Sam's own stroke order (svg.hw-write, driven from script.js),
+   then the role line and the links rise in one by one. */
+.hw-write { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.hero .hw-write { filter: brightness(0) invert(1); }
+html.hm-intro .hm-name .hw-write { display: block; }
+html.hm-intro .hm-name .hw img { opacity: 0; }
+html.hm-intro .hm-role .hw,
+html.hm-intro .hm-nav .hw { opacity: 0; }
+html.hm-intro-go .hm-role .hw { animation: hm-rise 600ms var(--ease-out) 1150ms forwards; }
+html.hm-intro-go .hm-nav a:nth-child(1) .hw { animation: hm-rise 600ms var(--ease-out) 1350ms forwards; }
+html.hm-intro-go .hm-nav a:nth-child(2) .hw { animation: hm-rise 600ms var(--ease-out) 1450ms forwards; }
+html.hm-intro-go .hm-nav a:nth-child(3) .hw { animation: hm-rise 600ms var(--ease-out) 1550ms forwards; }
+@keyframes hm-rise { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+
+/* click the rock or the seaweed: it wobbles and says something */
+.sb-talk { position: relative; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.sb-talk .hw { display: block; width: 100%; }
+.sb-rock.wobble .hw { animation: rock-wobble 420ms var(--ease-out); }
+@keyframes rock-wobble { 0% { rotate: 0deg; } 25% { rotate: -6deg; } 55% { rotate: 4deg; } 80% { rotate: -2deg; } 100% { rotate: 0deg; } }
+.rock-say {
+  position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 6px; scale: 0.9;
+  padding: 0.4em 0.9em; background: #fff; color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; line-height: 1; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity 200ms ease, translate 260ms var(--ease-out), scale 260ms var(--ease-out);
+}
+.rock-say::after {   /* little tail pointing down at the rock */
+  content: ""; position: absolute; left: 50%; top: 100%; width: 8px; height: 8px;
+  background: #fff; border: solid var(--ink); border-width: 0 1.5px 1.5px 0;
+  translate: -50% -50%; rotate: 45deg;
+}
+.rock-say.show { opacity: 1; translate: -50% 0; scale: 1; }
+.sb-weed.wobble .hw { transform-origin: 50% 100%; animation: weed-rustle 500ms ease-in-out; }   /* sways from its base */
+@keyframes weed-rustle { 0%, 100% { rotate: 0deg; } 20% { rotate: -9deg; } 45% { rotate: 7deg; } 70% { rotate: -4deg; } 85% { rotate: 2deg; } }
+/* "work" is drawn with taller small letters for its box, so it scales down to match about / contact */
+.hw--link { height: calc(clamp(1.5rem, 2.3vw, 2.3rem) * var(--s, 1)); }
+.seabed .hw--link { height: calc(clamp(1.3rem, 1.7vw, 1.7rem) * var(--s, 1)); }
+
+/* ---- kove: the whole form analysis on one board, with a magnifying glass ---- */
+.kboard { margin: 0; }
+.kboard-pic {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit;
+}
+.kboard-pic img { display: block; width: 100%; height: auto; }
+.kboard-pic:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; }
+.kboard-pic.magnifying { cursor: none; }
+.mag-lens {
+  --size: clamp(280px, 28vw, 440px);
+  position: absolute; left: 0; top: 0; width: var(--size); height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%; pointer-events: none;
+  background-color: #fff; background-repeat: no-repeat;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--blue), 0 14px 34px rgba(10, 40, 70, 0.28);
+  opacity: 0; scale: 0.6;
+  transition: opacity 180ms ease, scale 260ms var(--ease-out);
+}
+.kboard-pic.magnifying .mag-lens.on { opacity: 1; scale: 1; }
+html.mag-on .cursor { opacity: 0; }           /* the lens is the cursor while magnifying */
+.kboard-hint { margin-top: 1rem; text-align: center; font-size: 0.85rem; opacity: 0.6; }
+.kboard-hint .hint-touch { display: none; }
+@media (hover: none) {
+  .kboard-hint .hint-mouse { display: none; }
+  .kboard-hint .hint-touch { display: inline; }
+}
+.kscan { margin-bottom: 8vh; }
+/* the seaweed's 3rd line: a fish peeks out with the "!!!" and stays a second after the bubble goes (Sam's drawing) */
+/* both drawings keep wiggling in step; the fish pops in, then fades back into the plain seaweed */
+.hw img.hw-after { opacity: 0; transition: opacity 700ms ease; }
+.sb-talk .hw img:not(.hw-after) { transition: opacity 700ms ease; }
+.sb-talk.after .hw img:not(.hw-after) { opacity: 0; transition: none; }
+.sb-talk.after .hw img.hw-after { opacity: 1; transition: none; }
+
+/* click the starfish: it spins (two turns, slowing down, with a little hop) */
+.sb-star { padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+.sb-star .hw { display: block; width: 100%; }
+.sb-star.spin .hw { animation: star-spin 1100ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes star-spin {
+  0%   { rotate: 0deg;   translate: 0 0; }
+  30%  { translate: 0 -10px; }
+  60%  { translate: 0 0; }
+  100% { rotate: 720deg; translate: 0 0; }
+}
+
+/* kove appearance models: a smaller row of process shots under the numbered steps,
+   all the same height (column widths follow each photo's shape) */
+.kprocess-label { margin: 4.5rem 0 1rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; opacity: 0.55; }
+.kprocess { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2vw; align-items: start; }
+.kprocess li:nth-child(2) { transition-delay: 80ms; }
+.kprocess li:nth-child(3) { transition-delay: 160ms; }
+@media (max-width: 760px) {
+  .kprocess { grid-template-columns: 1fr; gap: 3vw; }
+}
+/* orthographics as supporting detail: about half the render's width, tucked under it on the left */
+.kconcept-ortho { width: 55%; aspect-ratio: 16 / 10; }
+.kconcept-ortho img { object-position: left center; }
+.kconcept { gap: 1rem; }
+@media (max-width: 760px) { .kconcept-ortho { width: 60%; } }

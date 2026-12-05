@@ -6,9 +6,10 @@
   <title>samantha cho</title>
   <link rel="stylesheet" href="https://use.typekit.net/tfd3zvu.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261201d">
+  <link rel="stylesheet" href="style.css?v=20261205k">
   <!-- apply the saved background colourway before anything paints (see "Colourways" in script.js) -->
   <script>try { document.documentElement.dataset.colourway = localStorage.getItem("colourway") || "aquarium"; } catch (e) { document.documentElement.dataset.colourway = "aquarium"; }</script>
+  <script>if (!location.hash || location.hash === "#") document.documentElement.classList.add("hm-intro");</script>
 </head>
 <body>
   <!-- rounds off the corners of the name's letters (strength is set in script.js) -->
@@ -52,10 +53,15 @@
 
     <!-- title page: stays pinned while the contents page slides up over it -->
     <div class="intro">
-      <header class="hero">
-        <div class="lockup" id="lockup">
-          <h1 class="vp name" data-from="600" data-to="800" data-radius="130" data-pull="0.1">samantha cho</h1>
-          <p class="vp tagline" id="tagline" data-from="400" data-to="700" data-radius="90" data-pull="0.08">i love making things work well and look cool!</p>
+      <header class="hero hero--mock">
+        <div class="lockup lockup--mock" id="lockup">
+          <p class="hm-role"><span class="sr">industrial design @ uiuc</span><span class="hw hw--s" style="--w:747;--ar:747/114" aria-hidden="true"><img src="assets/hw-role.webp" alt=""></span></p>
+          <h1 class="hm-name"><span class="sr">samantha cho</span><span class="hw hw--name" style="--w:1838;--ar:1838/354;--d:-0.5s" aria-hidden="true"><img src="assets/hw-name.webp" alt=""><!-- first-open intro: her drawing revealed in the order she wrote it (hw-name-time = when each bit of ink appeared in her Writing.mp4; bright = early) --><svg class="hw-write" viewBox="0 0 1838 354"><defs><filter id="write-f" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="40" intercept="-40"/><feFuncG type="linear" slope="40" intercept="-40"/><feFuncB type="linear" slope="40" intercept="-40"/></feComponentTransfer></filter><mask id="write-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1838" height="354"><image href="assets/hw-name-time.webp?v=2" width="1838" height="354" filter="url(#write-f)"/></mask></defs><image href="assets/hw-name.webp" width="1838" height="708" mask="url(#write-m)"/></svg></span></h1>
+          <nav class="hm-nav" aria-label="main">
+            <a href="#work"><span class="sr">work</span><span class="hw hw--link" style="--w:172;--ar:172/49;--s:0.86" aria-hidden="true"><img src="assets/hw-work.webp" alt=""></span></a>
+            <a href="#about"><span class="sr">about</span><span class="hw hw--link" style="--w:193;--ar:193/64;--d:-0.5s" aria-hidden="true"><img src="assets/hw-about.webp" alt=""></span></a>
+            <a href="#contact"><span class="sr">contact</span><span class="hw hw--link" style="--w:271;--ar:271/67" aria-hidden="true"><img src="assets/hw-contact.webp" alt=""></span></a>
+          </nav>
         </div>
       </header>
     </div>
@@ -64,62 +70,71 @@
     <main class="contents" id="work">
       <div class="projects">
 
-        <a class="project" href="#isogu" data-speed="0">
+        <a class="project" href="#isogu">
           <div class="head">
             <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">01</span>
             <h2 class="title vp" data-from="700" data-to="900" data-radius="110" data-pull="0.06">isogu</h2>
           </div>
           <div class="frame">
+            <span class="tab">solo</span>
             <div class="media">
               <img src="assets/isogu.jpg" alt="Hands tipping the silver isogu tin over a blue flower-embossed bowl" loading="lazy" decoding="async">
             </div>
             <!-- the lid, cut out so it sits over the frame's corner -->
             <img class="cutout cutout--lid" src="assets/isogu-lid-cutout.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           </div>
-          <p class="desc"><span class="kind">solo project</span>Physical prototyping, Fusion360 CAD, 3D printing, brand design, CMF design</p>
+          <p class="desc">Physical prototyping, Fusion360 CAD, 3D printing, brand design, CMF design</p>
         </a>
 
-        <a class="project" href="#kove" data-speed="0.09">
+        <a class="project" href="#kove">
           <div class="head">
             <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">02</span>
             <h2 class="title vp" data-from="700" data-to="900" data-radius="110" data-pull="0.06">kove</h2>
           </div>
           <div class="frame">
+            <span class="tab">group</span>
             <div class="media">
               <img src="assets/kove.jpg" alt="A pile of hand-carved wooden spoons, forks and knives" loading="lazy" decoding="async">
             </div>
             <!-- the whole pile, cut out and lined up so the spoons spill past the frame -->
             <img class="cutout cutout--kove" src="assets/kove-cutout.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           </div>
-          <p class="desc"><span class="kind">group project</span>Design thinking, rapid prototyping, woodworking</p>
+          <p class="desc">Design thinking, rapid prototyping, woodworking</p>
         </a>
 
-        <a class="project" href="#nimi" data-speed="0">
+        <a class="project" href="#nimi">
           <div class="head">
             <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">03</span>
             <h2 class="title vp" data-from="700" data-to="900" data-radius="110" data-pull="0.06">nimi</h2>
           </div>
           <div class="frame">
+            <span class="tab">solo</span>
             <div class="media">
               <img src="assets/nimi.jpg" alt="Rendering of nimi, a pale cloud-shaped camera for kids with a sun-shaped yellow lens and a yellow strap" loading="lazy" decoding="async">
             </div>
             <!-- the whole device, cut out and lined up so the strap spills past the frame -->
             <img class="cutout cutout--nimi" src="assets/nimi-cutout.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           </div>
-          <p class="desc desc--clear-spill"><span class="kind">solo project</span>Rapid ideation and iteration, concept development, sketching, rendering</p>
+          <p class="desc desc--clear-spill">Rapid ideation and iteration, concept development, sketching, rendering</p>
         </a>
 
       </div>
 
       <!-- the nav tucks away while you browse the work, and waits down here instead -->
-      <footer class="foot">
-        <span class="foot-name">samantha cho</span>
-        <nav class="foot-nav" aria-label="footer">
-          <a class="vp" href="#work" data-from="600" data-to="900" data-radius="80" data-pull="0.1">work</a>
-          <a class="vp" href="#about" data-from="600" data-to="900" data-radius="80" data-pull="0.1">about</a>
-          <a class="vp" href="#contact" data-from="600" data-to="900" data-radius="80" data-pull="0.1">contact</a>
-        </nav>
+      <footer class="seabed">
+        <div class="seabed-floor" aria-hidden="true">
+          <span class="sb-line sb-line--1"></span><button type="button" class="sb-weed sb-talk" aria-label="some seaweed" data-lines="*rustle*|*rustle rustle*|!!!" data-after-line="2"><span class="hw" style="--ar:432/504" aria-hidden="true"><img src="assets/hw-seaweed.webp" alt=""><img class="hw-after" src="assets/hw-seaweed-fish.webp" alt=""></span><span class="rock-say" aria-live="polite"></span></button><span class="sb-line sb-line--2"></span><button type="button" class="sb-rock sb-talk" aria-label="a rock" data-lines="just a rock|still a rock|...really just a rock"><span class="hw" style="--ar:423/295;--d:-0.5s" aria-hidden="true"><img src="assets/hw-rock.webp" alt=""></span><span class="rock-say" aria-live="polite"></span></button><span class="sb-line sb-line--3"></span>
+          <button type="button" class="sb-star" aria-label="a starfish"><span class="hw" style="--ar:182/178" aria-hidden="true"><img src="assets/hw-starfish.webp" alt=""></span></button>
+        </div>
+        <div class="seabed-row">
+          <span class="sb-name"><span class="sr">samantha cho</span><span class="hw hw--foot" style="--w:1838;--ar:1838/354" aria-hidden="true"><img src="assets/hw-name.webp" alt=""></span></span>
+          <nav class="sb-nav" aria-label="footer">
+            <a href="#about"><span class="sr">about</span><span class="hw hw--link" style="--w:193;--ar:193/64;--d:-0.5s" aria-hidden="true"><img src="assets/hw-about.webp" alt=""></span></a>
+            <a href="#contact"><span class="sr">contact</span><span class="hw hw--link" style="--w:271;--ar:271/67" aria-hidden="true"><img src="assets/hw-contact.webp" alt=""></span></a>
+          </nav>
+        </div>
       </footer>
+      <p class="made-with">designed by me, built with claude code</p>
     </main>
   </div>
 
@@ -339,6 +354,7 @@
         </section>
 
       </div>
+      <p class="made-with">designed by me, built with claude code</p>
 
     </main>
   </div>
@@ -718,8 +734,8 @@
     <main class="case">
       <!-- full-screen shot of the finished set (widened at the sides to fill wide screens); the logo sits in the empty space top-right -->
       <header class="case-hero case-hero--light">
-        <img class="case-hero-img" src="assets/kove-hero-top.webp" alt="The finished kove sets in pale wood, seen from above: three groups of a fork, knife and spoon with plump, curving handles, laid out on a grey backdrop" width="4320" height="1800" decoding="async">
-        <h1 class="case-logo kove-logo"><img src="assets/kove-logo.webp" alt="kove" width="1200" height="509" decoding="async"></h1>
+        <img class="case-hero-img" src="assets/kove-hero-clean.webp?v=2" alt="A kove spoon, fork and knife in pale wood with plump, curving handles, lying on a pale backdrop and pointing up to the right" width="4320" height="1800" decoding="async">
+        <h1 class="case-logo kove-logo"><img src="assets/kove-logo-plain.webp?v=2" alt="kove" width="1200" height="501" decoding="async"></h1>
       </header>
 
       <!-- the story, on a white sheet like the work page -->
@@ -744,94 +760,16 @@
 
           <p class="case-lead case-lead--tight" data-reveal>This project began with analysing the form, texture and color of 2 different flatware sets. I chose the co zen by Nushisa and Model 7000 Danube by Janos Megyik.</p>
 
-          <div class="folders-more" data-reveal>
-            <p class="folders-note"><b>note:</b> the folders hold just a handful of pages from the full 22-page analysis</p>
-            <button class="pill-btn" type="button" data-zoom-panel="analysis-tpl">view the full analysis <span aria-hidden="true">→</span></button>
-          </div>
-
-          <div class="folders">
-            <div class="folder folder--a" data-reveal>
-              <div class="folder-back"><span class="folder-tab">set 01</span></div>
-              <div class="folder-pages">
-                <button class="folder-page" type="button" data-zoom style="--i: 0">
-                  <span class="page-tab">bowl: shape</span>
-                  <img src="assets/kove-cozen-bowl.webp" alt="co zen analysis, bowl: shape. The spoon bowl traced in red and blue beside mood photos of eggs, dunes, avocados and balloons, with notes on its gentle rounded curves and the clear edge where bowl meets handle" width="1600" height="1066" loading="lazy" decoding="async">
-                </button>
-                <button class="folder-page" type="button" data-zoom style="--i: 1">
-                  <span class="page-tab">spoon handle: colour</span>
-                  <img src="assets/kove-cozen-handle.webp" alt="co zen analysis, spoon handle: colour. The orange-yellow handle beside mood photos of a beach towel, sunlight, a striped umbrella, a gerbera and oranges, with notes on its warm, fun, safe-yet-intriguing feel" width="1600" height="1066" loading="lazy" decoding="async">
-                </button>
-                <button class="folder-page" type="button" data-zoom style="--i: 2">
-                  <span class="page-tab">synthesis</span>
-                  <img src="assets/kove-cozen-synthesis.webp" alt="co zen analysis, synthesis: a safe and cozy product for young users learning to use cutlery, whose smooth forms and playful colours fit a home full of colourful toys" width="1600" height="1066" loading="lazy" decoding="async">
-                </button>
-              </div>
-              <div class="folder-front">
-                <img class="folder-photo" src="assets/kove-cozen-cover.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                <div class="folder-info">
-                  <h3 class="folder-name">co zen</h3>
-                  <p class="folder-by">by Nushisa · a kids cutlery set</p>
-                  <ul class="folder-tags"><li>safe</li><li>cozy</li><li>playful</li></ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="folder folder--b" data-reveal>
-              <div class="folder-back"><span class="folder-tab">set 02</span></div>
-              <div class="folder-pages">
-                <button class="folder-page" type="button" data-zoom style="--i: 0">
-                  <span class="page-tab">bowl: shape</span>
-                  <img src="assets/kove-danube-bowl.webp" alt="Model 7000 Danube analysis, bowl: shape. The shallow elliptical spoon bowl traced and set beside mood photos, with notes on how its seamless flow into the handle puts form over function" width="1600" height="1066" loading="lazy" decoding="async">
-                </button>
-                <button class="folder-page" type="button" data-zoom style="--i: 1">
-                  <span class="page-tab">knife handle: shape</span>
-                  <img src="assets/kove-danube-knife.webp" alt="Model 7000 Danube analysis, knife handle: shape. The half-rounded, hollowed handle traced beside mood photos, with notes on how it looks less stable but visually intriguing" width="1600" height="1066" loading="lazy" decoding="async">
-                </button>
-                <button class="folder-page" type="button" data-zoom style="--i: 2">
-                  <span class="page-tab">synthesis</span>
-                  <img src="assets/kove-danube-synthesis.webp" alt="Model 7000 Danube analysis, synthesis: an artistic, sophisticated set that sometimes puts aesthetics over function, kept approachable by its brushed finish and familiar colour" width="1600" height="1066" loading="lazy" decoding="async">
-                </button>
-              </div>
-              <div class="folder-front">
-                <img class="folder-photo" src="assets/kove-danube-cover.webp" alt="" width="640" height="859" loading="lazy" decoding="async">
-                <div class="folder-info">
-                  <h3 class="folder-name">model 7000 danube</h3>
-                  <p class="folder-by">by Janos Megyik</p>
-                  <ul class="folder-tags"><li>artistic</li><li>sophisticated</li><li>approachable</li></ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="folders-hint"><span class="hint-mouse">hover a folder to peek inside, click a page to read it</span><span class="hint-touch">tap a folder to peek inside, then tap a page to read it</span></p>
-
-          <!-- the whole analysis, every page, scrolled through in the lightbox -->
-          <template id="analysis-tpl">
-            <div class="doc-viewer" data-lenis-prevent role="document" aria-label="The full flatware form analysis, 22 pages">
-              <p class="doc-title">flatware form analysis <span>22 pages</span></p>
-        <img src="assets/kove-analysis-01.webp" alt="Page 1, title page: Flatware FRM Analysis, Samantha Cho" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-02.webp" alt="Page 2, co zen by Nushisa, a kids cutlery set: product photos" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-03.webp" alt="Page 3, co zen, bowl: shape" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-04.webp" alt="Page 4, co zen, prongs: shape" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-05.webp" alt="Page 5, co zen, blade: shape" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-06.webp" alt="Page 6, co zen, bowl, prongs and blade: colour" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-07.webp" alt="Page 7, co zen, bowl, prongs and blade: texture" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-08.webp" alt="Page 8, co zen, handles: shape" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-09.webp" alt="Page 9, co zen, spoon handle: colour" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-10.webp" alt="Page 10, co zen, fork handle: colour" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-11.webp" alt="Page 11, co zen, knife handle: colour" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-12.webp" alt="Page 12, co zen, handles: texture" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-13.webp" alt="Page 13, co zen, synthesis" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-14.webp" alt="Page 14, Model 7000 Danube by Janos Megyik: product photos" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-15.webp" alt="Page 15, Model 7000 Danube, bowl: shape" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-16.webp" alt="Page 16, Model 7000 Danube, prongs: shape" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-17.webp" alt="Page 17, Model 7000 Danube, blade: shape" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-18.webp" alt="Page 18, Model 7000 Danube, spoon and fork handle: shape" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-19.webp" alt="Page 19, Model 7000 Danube, knife handle: shape" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-20.webp" alt="Page 20, Model 7000 Danube, all pieces: colour" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-21.webp" alt="Page 21, Model 7000 Danube, all pieces: texture" width="1600" height="1035" loading="lazy" decoding="async">
-        <img src="assets/kove-analysis-22.webp" alt="Page 22, Model 7000 Danube, synthesis" width="1600" height="1035" loading="lazy" decoding="async">
-            </div>
-          </template>
+          <!-- the whole analysis on one board (kove analysis.pdf). Mouse: click it and the
+               cursor becomes a magnifying glass (scroll to zoom, click again or leave to stop).
+               Touch: tap opens it full screen. -->
+          <figure class="kboard" data-reveal>
+            <button class="kboard-pic" type="button" data-big="assets/kove-analysis-board-big.webp" aria-label="Look closer at the form analysis">
+              <img src="assets/kove-analysis-board.webp" alt="Form analysis board for both sets. Left, co zen by Nushisa: the shape, colour and texture of its handles, bowl, prongs and blade, each traced and set beside mood photos, and a synthesis: a safe and cozy product for young users learning to use cutlery. Right, Model 7000 Danube by Janos Megyik: the shape of its bowl, prongs, blade and handles, its colour and texture, and a synthesis: an artistic, sophisticated set kept approachable by its brushed finish" width="2400" height="1553" loading="lazy" decoding="async">
+              <span class="mag-lens" aria-hidden="true"></span>
+            </button>
+            <figcaption class="kboard-hint"><span class="hint-mouse">click the board to look closer · scroll to zoom</span><span class="hint-touch">tap the board to see it full screen</span></figcaption>
+          </figure>
         </section>
 
         <!-- ideation: Sam's own sketchbook pages (kove sketches.pdf p1–2), then the
@@ -841,26 +779,16 @@
 
           <p class="case-lead" data-reveal>After analysing these existing products, I sketched out some of my own designs, creating orthographic views for 3 final concepts and bringing them digital for rendering.</p>
 
-          <div class="case-sketches">
-            <figure class="sketch-page" data-reveal>
-              <button class="sketch-paper" type="button" data-zoom aria-label="Enlarge sketchbook page 1">
-                <img src="assets/kove-sketch-1.webp" alt="Sketchbook page of flatware sets: inverse, extra round, baby set, pasta set with deep prongs for twirling and a round wide spoon, bug set, and indented" width="1600" height="1192" loading="lazy" decoding="async">
-              </button>
-            </figure>
-            <figure class="sketch-page" data-reveal>
-              <button class="sketch-paper" type="button" data-zoom aria-label="Enlarge sketchbook page 2">
-                <img src="assets/kove-sketch-2.webp" alt="Sketchbook page of more sets: a Chinese spoon with chopsticks, a flower set, leaf and bubble shapes, extra long, and proportion studies" width="1600" height="1255" loading="lazy" decoding="async">
-              </button>
-            </figure>
-          </div>
+          <figure class="case-board kscan" data-reveal>
+            <button class="sketch-paper" type="button" data-zoom aria-label="Enlarge the sketchbook pages">
+              <img src="assets/kove-sketches-scan.webp" alt="Two sketchbook pages of flatware sets: inverse, extra round, baby set, pasta set with deep prongs for twirling and a round wide spoon, bug set, indented, a Chinese spoon with chopsticks, a flower set, leaf and bubble shapes, extra long, and proportion studies" width="2520" height="1013" loading="lazy" decoding="async">
+            </button>
+          </figure>
 
           <div class="kconcepts">
             <figure class="kconcept" data-reveal>
               <button class="sketch-paper kconcept-render" type="button" data-zoom aria-label="Enlarge the pasta set render">
                 <img src="assets/kove-render-pasta.webp" alt="Concept 1 render, the pasta set: a serrated knife, a wide-based spoon for twirling noodles, and a fork with an indentation so pasta doesn't get stuck, with a hand twirling pasta against the spoon" width="1600" height="1131" loading="lazy" decoding="async">
-              </button>
-              <button class="sketch-paper kconcept-ortho" type="button" data-zoom aria-label="Enlarge the pasta set orthographic views">
-                <img src="assets/kove-ortho-pasta.webp" alt="Orthographic views of the pasta set: long, tapered handles on a fork, spoon and knife, drawn front and side" loading="lazy" decoding="async">
               </button>
               <figcaption>Concept 1<span class="concept-name">Pasta Set</span></figcaption>
             </figure>
@@ -868,46 +796,22 @@
               <button class="sketch-paper kconcept-render" type="button" data-zoom aria-label="Enlarge the nature set render">
                 <img src="assets/kove-render-nature.webp" alt="Concept 2 render, the nature set: a spoon with a wiggly, worm-like handle, a caterpillar-like spork with rounded segments, and a knife engraved with butterfly-wing patterns, shown held in hand" width="1600" height="1131" loading="lazy" decoding="async">
               </button>
-              <button class="sketch-paper kconcept-ortho" type="button" data-zoom aria-label="Enlarge the nature set orthographic views">
-                <img src="assets/kove-ortho-nature.webp" alt="Orthographic views of the nature set: the segmented caterpillar handle, the worm-like squiggle spoon and the angular butterfly knife, drawn front and side" loading="lazy" decoding="async">
-              </button>
               <figcaption>Concept 2<span class="concept-name">Nature Set</span></figcaption>
             </figure>
             <figure class="kconcept" data-reveal>
               <button class="sketch-paper kconcept-render" type="button" data-zoom aria-label="Enlarge the baby set render">
                 <img src="assets/kove-render-baby.webp" alt="Concept 3 render, the baby set: chunky, rounded spoon, spork and knife with shallow prongs and a dull, thick blade, gripped in small fists" width="1600" height="1131" loading="lazy" decoding="async">
               </button>
-              <button class="sketch-paper kconcept-ortho" type="button" data-zoom aria-label="Enlarge the baby set orthographic views">
-                <img src="assets/kove-ortho-baby.webp" alt="Orthographic views of the baby set with measurements in cm: the stubby rounded spoon, fork and knife from the front, side and end" loading="lazy" decoding="async">
-              </button>
               <figcaption>Concept 3<span class="concept-name">Baby Set</span></figcaption>
             </figure>
           </div>
 
-          <!-- group ideation: after meeting the group and meshing ideas together
-               (kove sketches.pdf p6–8); the motif is Sam's -->
+          <!-- group ideation: after meeting the group and meshing ideas together; the motif is Sam's
+               (the sketch pages were removed at her request, 2026-12-05) -->
           <div class="kgroup">
             <h3 class="case-sub" data-reveal>group ideation</h3>
             <p class="case-lead case-lead--tight" data-reveal>After meeting with my group mates, we discussed our ideas and worked on combining them to fit our motif:</p>
             <p class="motif" data-reveal><em>adult</em> but <em>playful</em></p>
-
-            <div class="kgroup-row">
-              <figure data-reveal>
-                <button class="sketch-paper" type="button" data-zoom aria-label="Enlarge the group ideation page">
-                  <img src="assets/kove-group-1.webp" alt="Sketchbook page titled adult but playful: wiggly parts where fingers are placed (Riley) for ergonomics, a unique yet comfortable handle shape (Mukta) for playfulness, with Mukta's prow fork, Riley's wiggly handle and handle design, and Mukta's knife design that fits well into the set" width="1600" height="1218" loading="lazy" decoding="async">
-                </button>
-              </figure>
-              <figure data-reveal>
-                <button class="sketch-paper" type="button" data-zoom aria-label="Enlarge the refined handle sketches">
-                  <img src="assets/kove-group-2.webp" alt="Sketches refining the merged set: a knife, spork and spoon with a ball joint between bowl and handle, and three long spoons with wavy, wiggly handles" width="1168" height="1600" loading="lazy" decoding="async">
-                </button>
-              </figure>
-              <figure data-reveal>
-                <button class="sketch-paper" type="button" data-zoom aria-label="Enlarge the orthographic for the foam prototype">
-                  <img src="assets/kove-group-3.webp" alt="Orthographic views for the foam prototype: a spoon and fork with wavy handles from the front, and the knife and spoon from the side" width="1600" height="1210" loading="lazy" decoding="async">
-                </button>
-              </figure>
-            </div>
           </div>
         </section>
 
@@ -927,25 +831,25 @@
               <div class="kcard-grid">
                 <figure data-reveal>
                   <button class="sketch-paper cut" type="button" data-zoom aria-label="Enlarge: cardboard nature set">
-                    <img src="assets/kove-card-1.webp" alt="Cardboard nature set: the worm-like spoon, the caterpillar spork and the angular knife" width="1200" height="836" loading="lazy" decoding="async">
+                    <img src="assets/kove-card-1.webp?v=2" alt="Cardboard nature set: the worm-like spoon, the caterpillar spork and the angular knife" width="1200" height="808" loading="lazy" decoding="async">
                   </button>
                   <figcaption>nature set</figcaption>
                 </figure>
                 <figure data-reveal>
                   <button class="sketch-paper cut" type="button" data-zoom aria-label="Enlarge: cardboard pasta set">
-                    <img src="assets/kove-card-2.webp" alt="Cardboard pasta set: fork, spoon and knife built from layered cardboard" width="1200" height="655" loading="lazy" decoding="async">
+                    <img src="assets/kove-card-2.webp?v=2" alt="Cardboard pasta set: fork, spoon and knife built from layered cardboard" width="1200" height="617" loading="lazy" decoding="async">
                   </button>
                   <figcaption>pasta set</figcaption>
                 </figure>
                 <figure data-reveal>
                   <button class="sketch-paper cut" type="button" data-zoom aria-label="Enlarge: initial cardboard baby set">
-                    <img src="assets/kove-card-3.webp" alt="The initial cardboard baby set, its handles wrapped thick in blue tape" width="1200" height="1014" loading="lazy" decoding="async">
+                    <img src="assets/kove-card-3.webp?v=2" alt="The initial cardboard baby set, its handles wrapped thick in blue tape" width="1200" height="998" loading="lazy" decoding="async">
                   </button>
                   <figcaption>initial baby set</figcaption>
                 </figure>
                 <figure data-reveal>
                   <button class="sketch-paper cut" type="button" data-zoom aria-label="Enlarge: final cardboard baby set">
-                    <img src="assets/kove-card-4.webp" alt="The final cardboard baby set: thinner, smaller pieces that are easier to grasp" width="1200" height="969" loading="lazy" decoding="async">
+                    <img src="assets/kove-card-4.webp?v=2" alt="The final cardboard baby set: thinner, smaller pieces that are easier to grasp" width="1200" height="945" loading="lazy" decoding="async">
                   </button>
                   <figcaption>final baby set</figcaption>
                 </figure>
@@ -957,10 +861,17 @@
             <h3 class="case-sub" data-reveal>appearance models</h3>
             <p class="case-lead" data-reveal>After forming our groups and deciding on a new design that combined all of our ideas, we began creating some appearance models out of pink foam and spackle.</p>
             <ol class="kfoam">
-              <li data-reveal><button class="sketch-paper" type="button" data-zoom aria-label="Enlarge: cut out from pink foam"><img src="assets/kove-foam-1.webp" alt="A spoon outline traced on pink foam, cut out among foam blocks and offcuts" width="1400" height="1050" loading="lazy" decoding="async"></button><span class="make-cap"><b>01</b> cut out from pink foam</span></li>
-              <li data-reveal><button class="sketch-paper" type="button" data-zoom aria-label="Enlarge: spackled"><img src="assets/kove-foam-2.webp" alt="The foam spoon, fork and knife shaped and coated in spackle" width="1400" height="1050" loading="lazy" decoding="async"></button><span class="make-cap"><b>02</b> spackled</span></li>
-              <li data-reveal><button class="sketch-paper" type="button" data-zoom aria-label="Enlarge: sanded"><img src="assets/kove-foam-3.webp" alt="The finished foam knife, fork and spoon, sanded smooth" width="1050" height="1400" loading="lazy" decoding="async"></button><span class="make-cap"><b>03</b> sanded</span></li>
+              <li data-reveal><button class="sketch-paper" type="button" data-zoom aria-label="Enlarge: cut out from pink foam"><img src="assets/kove-foam-1.webp?v=2" alt="A spoon outline traced on pink foam, cut out among foam blocks and offcuts" width="1400" height="1050" loading="lazy" decoding="async"></button><span class="make-cap"><b>01</b> cut out from pink foam</span></li>
+              <li data-reveal><button class="sketch-paper" type="button" data-zoom aria-label="Enlarge: spackled"><img src="assets/kove-foam-2.webp?v=2" alt="The foam spoon, fork and knife shaped and coated in spackle" width="1400" height="1050" loading="lazy" decoding="async"></button><span class="make-cap"><b>02</b> spackled</span></li>
+              <li data-reveal><button class="sketch-paper" type="button" data-zoom aria-label="Enlarge: sanded"><img src="assets/kove-foam-3.webp?v=2" alt="The finished foam knife, fork and spoon, sanded smooth" width="1050" height="1400" loading="lazy" decoding="async"></button><span class="make-cap"><b>03</b> sanded</span></li>
             </ol>
+            <!-- process shots from the foam build, smaller, in order -->
+            <p class="kprocess-label" data-reveal>in progress</p>
+            <ul class="kprocess">
+              <li data-reveal><button class="sketch-paper" type="button" data-zoom aria-label="Enlarge this process photo"><img src="assets/kove-foam-process-1.webp?v=2" alt="Looking down on the work table mid-build: pink foam offcuts and crumbs everywhere, paper templates, a glue gun, a sander and the first rough foam pieces" width="1400" height="1050" loading="lazy" decoding="async"></button></li>
+              <li data-reveal><button class="sketch-paper" type="button" data-zoom aria-label="Enlarge this process photo"><img src="assets/kove-foam-process-2.webp?v=2" alt="A pink foam block held on its side, the cutlery's side profile drawn along it and the first cuts made" width="1024" height="768" loading="lazy" decoding="async"></button></li>
+              <li data-reveal><button class="sketch-paper" type="button" data-zoom aria-label="Enlarge this process photo"><img src="assets/kove-foam-process-3.webp" alt="A group member sanding a pink foam spoon over a bin" width="1024" height="768" loading="lazy" decoding="async"></button></li>
+            </ul>
           </div>
         </section>
 
@@ -997,6 +908,7 @@
           <a class="case-link" href="#work">← back to work</a>
           <a class="case-link case-link--next" href="#nimi"><span class="case-link-label">next project</span><span class="case-link-name">nimi →</span></a>
         </nav>
+        <p class="made-with">designed by me, built with claude code</p>
       </div>
     </main>
   </div>
@@ -1144,6 +1056,7 @@
           <a class="case-link" href="#work">← back to work</a>
           <a class="case-link case-link--next" href="#isogu"><span class="case-link-label">next project</span><span class="case-link-name">isogu →</span></a>
         </nav>
+        <p class="made-with">designed by me, built with claude code</p>
       </div>
     </main>
   </div>
@@ -1224,6 +1137,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="script.js?v=20261127"></script>
+  <script src="script.js?v=20261205e"></script>
 </body>
 </html>
