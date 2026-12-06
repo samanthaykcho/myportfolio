@@ -1090,6 +1090,16 @@ document.addEventListener("keydown", (e) => {
   setTimeout(go, 2500);   // never leave the title page blank
 })();
 
+// "scroll for more" fades away once the page has moved a little, and back at the top
+{
+  const hint = document.querySelector(".hm-scroll");
+  if (hint) {
+    const update = () => hint.classList.toggle("gone", lenis.scroll > 40);
+    lenis.on("scroll", update);
+    update();
+  }
+}
+
 // ---------- Talking sea floor ----------
 // clicking the rock or the seaweed (.sb-talk) makes it wobble and say its next line
 // (lines live in data-lines, split by "|", and cycle). With data-after-line="n",

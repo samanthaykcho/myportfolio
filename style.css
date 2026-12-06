@@ -2665,3 +2665,32 @@ html.mag-on .cursor { opacity: 0; }           /* the lens is the cursor while ma
 .kconcept-ortho img { object-position: left center; }
 .kconcept { gap: 1rem; }
 @media (max-width: 760px) { .kconcept-ortho { width: 60%; } }
+
+/* reflection: a closing paragraph in Sam's words, after the final photos */
+.case-reflect { margin-top: 18vh; }
+.case-reflect .case-lead { margin-bottom: 0; }
+
+/* "scroll for more" at the bottom of the title page: small thin text over a hairline,
+   with a little anchor sinking below it. Fades away once you start scrolling. */
+.hm-scroll {
+  position: absolute; left: 0; right: 0; bottom: 44px; width: max-content; margin: 0 auto;   /* centred without translate, so the rise-in animation (which animates translate) can't shift it */
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: #fff; text-decoration: none;
+  transition: opacity 400ms ease;
+}
+.hm-scroll-text { font-size: 0.72rem; font-weight: 300; letter-spacing: 0.14em; opacity: 0.8; }
+/* the anchor sinks a little, sways, then lifts back */
+.hm-anchor { display: flex; flex-direction: column; align-items: center; color: rgba(255, 255, 255, 0.92); }
+.hm-anchor svg { width: 18px; height: auto; transform-origin: 50% 0; animation: hm-sink 3s ease-in-out infinite; }
+@keyframes hm-sink {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  35%      { rotate: 5deg; }
+  50%      { translate: 0 12px; }
+  70%      { rotate: -4deg; }
+}
+.hm-scroll:hover .hm-scroll-text { opacity: 1; }
+.hm-scroll.gone { opacity: 0; pointer-events: none; }
+/* first open: it arrives after the links */
+html.hm-intro .hm-scroll { opacity: 0; }
+html.hm-intro-go .hm-scroll { animation: hm-rise 600ms var(--ease-out) 1800ms forwards; }
+@media (max-width: 720px) { .hm-scroll { bottom: 36px; } }
