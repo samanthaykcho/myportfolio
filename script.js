@@ -202,6 +202,10 @@ const COLOURWAYS = {
   aquarium: "assets/aquarium.mp4",
   dark: "assets/dark.mp4",
 };
+// Upright phones only ever see the middle strip of the wide clip, so they
+// get "-phone" versions cropped to that strip (~0.5MB instead of 2–3.5MB).
+const phoneVideo = matchMedia("(max-width: 720px) and (orientation: portrait)");
+const videoSrc = (name) => phoneVideo.matches ? COLOURWAYS[name].replace(".mp4", "-phone.mp4") : COLOURWAYS[name];
 const bgEl = document.querySelector(".bg");
 const cwButtons = [...document.querySelectorAll(".cw")];
 
@@ -211,7 +215,7 @@ function setColourway(name, animate) {
   cwButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cw === name)));
   try { localStorage.setItem("colourway", name); } catch (e) { /* private mode: just don't remember */ }
 
-  const src = COLOURWAYS[name];
+  const src = videoSrc(name);
   if (bgVideo.getAttribute("src") === src) return;
   if (!animate) { bgVideo.src = src; return; }
 
@@ -227,6 +231,11 @@ function setColourway(name, animate) {
 }
 cwButtons.forEach((b) => b.addEventListener("click", () => setColourway(b.dataset.cw, true)));
 setColourway(document.documentElement.dataset.colourway, false);
+// rotating a phone (or resizing a window across the line) swaps to the right cut
+phoneVideo.addEventListener("change", () => {
+  setColourway(document.documentElement.dataset.colourway, false);
+  bgVideo.play().catch(() => {});
+});
 
 bgVideo.play().catch(() => { /* autoplay blocked: the blue background stays */ });
 
