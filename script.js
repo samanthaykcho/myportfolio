@@ -595,6 +595,43 @@ projects.forEach((p) => revealer.observe(p));
 // anything marked data-reveal (used on the about page) fades up the same way
 document.querySelectorAll("[data-reveal]").forEach((el) => revealer.observe(el));
 
+// ---------- Project reveal ----------
+// On project pages every piece (paragraph, subhead, photo, list row…) fades up
+// on its own as it scrolls in, so the page never feels packed. Pieces already
+// marked data-reveal count as one piece; nothing inside a piece is split up.
+// Pieces arriving together (a row of photos) follow each other by 70ms.
+(function projectReveal() {
+  const PIECES = "p, h2, h3, h4, figure, li, aside, img, .sketch-paper, .case-option, .swatches, .name-eq, .link-btn, .pill-btn";
+  const SKIP = ".made-with, .case-end, .case-end *";
+  const io = new IntersectionObserver((entries) => {
+    const arriving = entries.filter((e) => e.isIntersecting)
+      .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left));
+    arriving.forEach((e, i) => {
+      const el = e.target;
+      io.unobserve(el);
+      if (i) {                                   // stagger, then hand the delay back to the CSS (hover etc.)
+        el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
+        setTimeout(() => { el.style.transitionDelay = ""; }, 1300);
+      }
+      el.classList.add("in");
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+
+  document.querySelectorAll(".view--project .case-sheet").forEach((sheet) => {
+    const set = new Set([...sheet.querySelectorAll("[data-reveal], " + PIECES)]
+      .filter((el) => !el.matches(SKIP) && !el.closest(".lightbox, template")));
+    for (const el of set) {
+      // only the outermost piece: skip anything sitting inside another piece
+      let up = el.parentElement, inner = false;
+      while (up && up !== sheet) { if (set.has(up)) { inner = true; break; } up = up.parentElement; }
+      if (inner) continue;
+      if (!el.hasAttribute("data-reveal")) el.setAttribute("data-reveal", "");
+      if (!el.classList.contains("in")) io.observe(el);
+    }
+  });
+  // the old observer still watches the pieces that were marked in the HTML; whichever fires first wins
+})();
+
 // Parallax: each project drifts at its own speed (data-speed) so the two
 // columns slide past each other as you scroll.
 projects.forEach((p) => { p.dy = 0; });

@@ -1,6 +1,8 @@
 :root {
   /* slightly deeper than before so white text reaches 4.5:1 contrast (WCAG AA) */
   --blue: #347aae;
+  /* the reading column on project pages (Sam: everything felt too big / packed) */
+  --col: min(720px, 86vw);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -890,7 +892,7 @@ html.lenis.lenis-stopped { overflow: auto; }
 
 /* number + skills, top of the sheet */
 .case-intro {
-  width: min(1100px, 86vw);
+  width: var(--col);
   margin: 0 auto;
   display: flex;
   align-items: baseline;
@@ -925,7 +927,7 @@ html.lenis.lenis-stopped { overflow: auto; }
 .next-note {
   width: fit-content;
   max-width: min(760px, 86vw);
-  margin: 12vh 0 0 calc((100% - min(1100px, 86vw)) / 2);   /* lines up with the page column */
+  margin: 12vh 0 0 calc((100% - var(--col)) / 2);   /* lines up with the page column */
   padding: 1.4rem 1.7rem;
   border-radius: 16px;
   background: rgba(52, 122, 174, 0.08);
@@ -943,7 +945,7 @@ html.lenis.lenis-stopped { overflow: auto; }
 
 /* ---- story sections (context, research, …) ---- */
 .case-section {
-  width: min(1100px, 86vw);
+  width: var(--col);
   margin: 18vh auto 0;
 }
 
@@ -1006,7 +1008,7 @@ html.lenis.lenis-stopped { overflow: auto; }
 
 /* "how can we" statement: big, centred, on its own, with the key phrases in blue */
 .case-hcw {
-  width: min(1100px, 86vw);
+  width: var(--col);
   margin: 26vh auto 0;
   text-align: center;
 }
@@ -1688,7 +1690,7 @@ figure.split-img img { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.14)); }  
 }
 .case-index-toggle { display: none; }
 /* stay inside the left margin: long names ("final manufacturing") wrap instead of running into the sheet */
-.case-index { max-width: calc((100vw - min(1100px, 86vw)) / 2 - clamp(1.2rem, 2.6vw, 2.5rem) - 1.2rem); }
+.case-index { max-width: calc((100vw - var(--col)) / 2 - clamp(1.2rem, 2.6vw, 2.5rem) - 1.2rem); }
 .case-index-list button { line-height: 1.25; }
 .case-index-list { list-style: none; display: grid; gap: 0.2rem; }
 .case-index-list button {
@@ -1707,7 +1709,7 @@ figure.split-img img { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.14)); }  
 .case-index-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 /* not enough margin beside the sheet: switch to the pill */
-@media (max-width: 1379px) {
+@media (max-width: 1199px) {
   .case-index {
     max-width: none;
     left: 50%;
@@ -1784,7 +1786,7 @@ figure.split-img img { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.14)); }  
 
 /* end of a project page: back to the grid (left), next project (right) */
 .case-end {
-  width: min(1100px, 86vw);
+  width: var(--col);
   margin: 0 auto;
   padding: 4.5rem 0 5.5rem;
   display: flex;
@@ -2694,3 +2696,101 @@ html.mag-on .cursor { opacity: 0; }           /* the lens is the cursor while ma
 html.hm-intro .hm-scroll { opacity: 0; }
 html.hm-intro-go .hm-scroll { animation: hm-rise 600ms var(--ease-out) 1800ms forwards; }
 @media (max-width: 720px) { .hm-scroll { bottom: 36px; } }
+
+/* =====================================================================
+   Calmer project pages (2026-12-06). Sam found them claustrophobic:
+   everything was big and filled the width. Now one 720px reading column
+   (--col, top of the file), smaller type, gaps in rem instead of vw, and
+   every piece fades up on its own as you scroll (script.js "Project
+   reveal"). Full-bleed photos (hero, final) stay full-screen.
+   Phones keep their own sizes from "Phone polish" above.
+   ===================================================================== */
+@media (min-width: 721px) {
+  .case-sheet { padding: 10vh 0 16vh; }
+  .case-section { margin-top: 15vh; }
+  .case-heading { font-size: clamp(2rem, 3.2vw, 2.75rem); margin-bottom: 2.4rem; }
+  .case-sub { font-size: 1.2rem; margin-bottom: 1.4rem; }
+  .case-lead { font-size: 1.05rem; line-height: 1.6; margin-bottom: 3rem; }
+  .case-lead--concepts { margin: 9vh 0 2.5rem; }
+  .case-block + .case-block { margin-top: 10vh; }
+
+  /* intro: number, skills, description */
+  .case-num, .case-tags, .case-group { font-size: 1rem; }
+  .case-desc { font-size: 1.05rem; line-height: 1.6; }
+  .case-intro { gap: 1.8rem; padding-bottom: 1.8rem; }
+
+  /* context pair + takeaway */
+  .case-pair { column-gap: 2rem; }
+  .case-pair .case-fig:nth-child(2) { margin-top: 7vh; }
+  .case-fig figcaption { font-size: 0.98rem; margin-top: 1rem; }
+  .case-takeaway { margin: 7vh 0 0 calc(50% + 1rem); font-size: 1.15rem; }
+
+  /* "how can we" + motifs */
+  .case-hcw { margin-top: 16vh; }
+  .case-hcw p { font-size: clamp(1.4rem, 2vw, 1.8rem); max-width: 28ch; }
+  .motif { font-size: clamp(1.6rem, 2.6vw, 2.3rem); margin: 5vh auto 7vh; }
+  .motif--sm { font-size: clamp(1.3rem, 1.8vw, 1.6rem); }
+
+  /* research */
+  .case-compare { column-gap: 1.6rem; }
+  .case-option h4 { font-size: 1.02rem; }
+  .proscons li, .crit-desc { font-size: 0.95rem; }
+  .crit-name { font-size: 1.12rem; }
+  .case-criteria li { grid-template-columns: 2.4rem minmax(0, 4fr) minmax(0, 7fr); column-gap: 1.2rem; padding: 1.1rem 0; }
+
+  /* ideation, prototyping, development */
+  .case-sketches { column-gap: 1.5rem; }
+  .case-concepts, .kconcepts { column-gap: 1.5rem; }
+  .concept figcaption, .kconcept figcaption { font-size: 1.02rem; }
+  .concept-name { font-size: 0.92rem; }
+  .case-eval { margin-top: 8vh; column-gap: 2.4rem; }
+  .case-eval p, .case-notes li, .case-split p, .make-text p, .next-note p { font-size: 0.98rem; line-height: 1.6; }
+  .link-btn { font-size: 0.98rem; }
+  .case-protos { column-gap: 2rem; }
+  .case-testing { margin-top: 9vh; }
+  .test-grid { gap: 0.5rem; }
+  .cad-row { gap: 0.8rem; }
+  .case-split { column-gap: 2.4rem; }
+
+  /* final manufacturing */
+  .make-phase { column-gap: 2rem; }
+  .make-steps { gap: 1.2rem 0.6rem; }
+  .make-cap { font-size: 0.85rem; }
+
+  /* branding */
+  .evo-row { gap: 1.6rem; }
+  .evo-item img { height: clamp(150px, 15vw, 220px); }
+  .evo-arrow { font-size: 2rem; }
+  .brand-story { column-gap: 2.4rem; }
+  .brand-story p { font-size: 1rem; }
+  .type-row, .label-row { column-gap: 2rem; }
+  .chip { width: 52px; border-radius: 12px; }
+  .sw-name { font-size: 0.98rem; }
+  .sw-hex { font-size: 0.88rem; }
+
+  /* kove */
+  .kcard, .kfoam, .kwood { column-gap: 0.8rem; row-gap: 0.8rem; }
+  .kcard-grid { gap: 0.8rem; }
+  .kwood { row-gap: 1.8rem; }
+  .kcontext { gap: 0.8rem; padding: 6vh 0 8vh; }
+
+  /* nimi: the callout diagrams need room for notes on both sides, so they
+     step out of the column a little (centred on it), but never into the
+     section list in the left margin (it needs ~190px) */
+  .callouts {
+    --co-w: max(var(--col), min(900px, 100vw - 400px));
+    width: var(--co-w);
+    margin-left: calc((100% - var(--co-w)) / 2);
+  }
+  /* below 1200px the list is the "sections" pill instead, so they can spread wider */
+  @media (max-width: 1199px) { .callouts { --co-w: min(900px, 94vw); } }
+  .co-notes li { font-size: 0.88rem; }
+  .name-big { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+  .name-plus { font-size: clamp(2rem, 3.4vw, 3rem); }
+  .name-mean { font-size: 1.15rem; }
+  .next-note { margin-top: 9vh; }
+
+  /* end of page */
+  .case-end { padding: 3.5rem 0 4rem; }
+  .case-link-name { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+}
