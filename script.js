@@ -1108,13 +1108,58 @@ document.addEventListener("keydown", (e) => {
   const root = document.documentElement;
   if (!root.classList.contains("hm-intro")) return;
   const funcs = document.querySelectorAll("#write-f feFuncR, #write-f feFuncG, #write-f feFuncB");
+  // Safari (and so every iPhone browser) doesn't repaint the SVG mask when the filter
+  // changes, so the name never appeared there. The same reveal is drawn on a canvas
+  // instead, pixel by pixel; the SVG stays as the fallback if the canvas can't read the images.
+  const box = document.querySelector(".hm-name .hw--name");
+  let paint = null;
+  const useCanvas = (ink, time) => {
+    try {
+      const SW = 1838, SH = 354;
+      const cssW = box.getBoundingClientRect().width || SW;
+      const W = Math.min(SW, Math.round(cssW * Math.min(2, devicePixelRatio || 1)));
+      const H = Math.round(W * SH / SW);
+      const off = document.createElement("canvas"); off.width = W; off.height = H;
+      const o = off.getContext("2d", { willReadFrequently: true });
+      o.drawImage(ink, 0, 0, SW, SH, 0, 0, W, H);           // top frame of the sprite
+      const inkPx = o.getImageData(0, 0, W, H).data;
+      o.clearRect(0, 0, W, H);
+      o.drawImage(time, 0, 0, W, H);
+      const timePx = o.getImageData(0, 0, W, H).data;
+      const idx = [], inkA = [], when = [];
+      for (let i = 0; i < W * H; i++) {
+        const a = inkPx[i * 4 + 3];
+        if (a) { idx.push(i); inkA.push(a); when.push(timePx[i * 4] / 255); }
+      }
+      const cv = document.createElement("canvas");
+      cv.className = "hw-write hw-write--canvas"; cv.width = W; cv.height = H;
+      const c = cv.getContext("2d");
+      const out = c.createImageData(W, H), d = out.data;
+      for (let k = 0; k < idx.length; k++) {   // ink colour once; only alpha changes per frame
+        const i = idx[k] * 4; d[i] = inkPx[i]; d[i + 1] = inkPx[i + 1]; d[i + 2] = inkPx[i + 2];
+      }
+      paint = (p) => {
+        const b = -SOFT * (1 - p * (1 + 1 / SOFT));
+        for (let k = 0; k < idx.length; k++) {
+          const m = Math.min(1, Math.max(0, SOFT * when[k] + b));
+          d[idx[k] * 4 + 3] = inkA[k] * m;
+        }
+        c.putImageData(out, 0, 0);
+      };
+      paint(0);
+      const svg = box.querySelector("svg.hw-write");
+      if (svg) svg.style.display = "none";
+      box.appendChild(cv);
+      setTimeout(() => cv.remove(), 2400);
+    } catch (e) { paint = null; }   // tainted (e.g. opened from file://): keep the SVG
+  };
   const SOFT = 40;          // edge softness of the wet tip: higher = crisper
   const WRITE_MS = 1300;
   const ease = (t) => t;   // her own pace: the timing map holds her hand's rhythm (pen lifts cut out)
   const setProgress = (p) => {
     // a pixel shows once p passes its time; run slightly past 1 so the last ink is solid
     const b = String(-SOFT * (1 - p * (1 + 1 / SOFT)));
-    funcs.forEach((f) => f.setAttribute("intercept", b));
+    if (paint) paint(p); else funcs.forEach((f) => f.setAttribute("intercept", b));
   };
   setProgress(0);
   let started = false;
@@ -1131,8 +1176,11 @@ document.addEventListener("keydown", (e) => {
     requestAnimationFrame(tick);
     setTimeout(() => root.classList.remove("hm-intro", "hm-intro-go"), 2300);
   };
-  const load = (src) => new Promise((done) => { const im = new Image(); im.onload = im.onerror = done; im.src = src; });
-  Promise.all([load("assets/hw-name.webp"), load("assets/hw-name-time.webp?v=2")]).then(go);
+  const load = (src) => new Promise((done) => { const im = new Image(); im.onload = () => done(im); im.onerror = () => done(null); im.src = src; });
+  Promise.all([load("assets/hw-name.webp"), load("assets/hw-name-time.webp?v=2")]).then(([ink, time]) => {
+    if (!started && ink && time && box) useCanvas(ink, time);
+    go();
+  });
   setTimeout(go, 2500);   // never leave the title page blank
 })();
 
