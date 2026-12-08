@@ -2794,3 +2794,19 @@ html.hm-intro-go .hm-scroll { animation: hm-rise 600ms var(--ease-out) 1800ms fo
   .case-end { padding: 3.5rem 0 4rem; }
   .case-link-name { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
 }
+
+/* ---- Sketch sheets on paper (2026-12-07): Sam's sketches laid out on a paper
+   texture, one wide sheet each; steps out of the reading column like the nimi
+   callouts but stays clear of the margin section list ---- */
+.case-paper { margin: 0; }
+.case-paper .sketch-paper img { box-shadow: 0 10px 30px rgba(20, 40, 70, 0.10); }
+@media (min-width: 721px) {
+  .case-paper {
+    --pp-w: max(var(--col), min(1000px, 100vw - 400px));
+    width: var(--pp-w);
+    margin-left: calc((100% - var(--pp-w)) / 2);
+  }
+}
+@media (min-width: 721px) and (max-width: 1199px) {
+  .case-paper { --pp-w: min(1000px, 94vw); }
+}
