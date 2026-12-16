@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://use.typekit.net/tfd3zvu.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261207">
+  <link rel="stylesheet" href="style.css?v=20261216l">
   <!-- apply the saved background colourway before anything paints (see "Colourways" in script.js) -->
   <script>try { document.documentElement.dataset.colourway = localStorage.getItem("colourway") || "aquarium"; } catch (e) { document.documentElement.dataset.colourway = "aquarium"; }</script>
   <script>if (!location.hash || location.hash === "#") document.documentElement.classList.add("hm-intro");</script>
@@ -91,11 +91,10 @@
 
         <a class="project" href="#isogu">
           <div class="head">
-            <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">01</span>
+            <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">01</span><span class="tab">solo</span>
             <h2 class="title vp" data-from="700" data-to="900" data-radius="110" data-pull="0.06">isogu</h2>
           </div>
           <div class="frame">
-            <span class="tab">solo</span>
             <div class="media">
               <img src="assets/isogu.jpg" alt="Hands tipping the silver isogu tin over a blue flower-embossed bowl" loading="lazy" decoding="async">
             </div>
@@ -107,11 +106,10 @@
 
         <a class="project" href="#kove">
           <div class="head">
-            <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">02</span>
+            <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">02</span><span class="tab">group</span>
             <h2 class="title vp" data-from="700" data-to="900" data-radius="110" data-pull="0.06">kove</h2>
           </div>
           <div class="frame">
-            <span class="tab">group</span>
             <div class="media">
               <img src="assets/kove.jpg" alt="A pile of hand-carved wooden spoons, forks and knives" loading="lazy" decoding="async">
             </div>
@@ -123,18 +121,32 @@
 
         <a class="project" href="#nimi">
           <div class="head">
-            <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">03</span>
+            <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">03</span><span class="tab">solo</span>
             <h2 class="title vp" data-from="700" data-to="900" data-radius="110" data-pull="0.06">nimi</h2>
           </div>
           <div class="frame">
-            <span class="tab">solo</span>
             <div class="media">
               <img src="assets/nimi.jpg" alt="Rendering of nimi, a pale cloud-shaped camera for kids with a sun-shaped yellow lens and a yellow strap" loading="lazy" decoding="async">
             </div>
             <!-- the whole device, cut out and lined up so the strap spills past the frame -->
             <img class="cutout cutout--nimi" src="assets/nimi-cutout.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           </div>
-          <p class="desc desc--clear-spill">Rapid ideation and iteration, concept development, sketching, rendering, Procreate</p>
+          <p class="desc desc--clear-spill">Toy design, rapid ideation and iteration, concept development, sketching, rendering, Procreate</p>
+        </a>
+
+        <a class="project" href="#medmory">
+          <div class="head">
+            <span class="num vp" data-from="700" data-to="900" data-radius="90" data-pull="0.06">04</span><span class="tab">solo · in progress</span>
+            <h2 class="title vp" data-from="700" data-to="900" data-radius="110" data-pull="0.06">medmory</h2>
+          </div>
+          <div class="frame">
+            <div class="media">
+              <img src="assets/medmory.jpg" alt="Rendering of medmory, a white tilted pill dispenser whose round screen reads 10:00, your morning dosage is ready" loading="lazy" decoding="async">
+            </div>
+            <!-- the device, cut out (shadow removed) so it rises out of its frame -->
+            <img class="cutout cutout--medmory" src="assets/medmory-cutout.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
+          <p class="desc">Medical device design, rapid ideation and iteration, concept development, sketching, rendering, Procreate</p>
         </a>
 
       </div>
@@ -416,12 +428,25 @@
             </figure>
           </div>
 
-          <p class="case-takeaway" data-reveal>These start-up costs and time commitments keep people from making a quick, good matcha at home, so they keep paying café prices or give up on matcha altogether.</p>
         </section>
 
-        <!-- "how can we" statement: the design question the rest of the story answers -->
-        <section class="case-hcw" data-reveal>
-          <p>How can the matcha making process be <em>more economical and efficient</em> for <em>busy, new home baristas with limited resources</em>?</p>
+        <!-- user journey, laid out like Sam's board: title + the problem and the
+             "how can we" question side by side, her drawing (curved captions are
+             part of the image), then the one-line conclusion -->
+        <section class="case-section case-uj">
+          <div class="uj-head board-head">
+            <h2 class="case-heading vp" data-from="700" data-to="900" data-radius="140" data-pull="0.05">user journey</h2>
+            <div class="uj-text" data-reveal>
+              <p>High start-up costs and time commitments keep people from making a quick, good matcha at home, so they keep paying café prices or give up on matcha altogether.</p>
+              <p class="uj-hcw">How can the matcha making process be <em>more economical and efficient</em> for <em>busy, new home baristas with limited resources</em>?</p>
+            </div>
+          </div>
+          <figure class="case-paper case-journey" data-reveal>
+            <button class="sketch-paper" type="button" data-zoom aria-label="Enlarge the user journey drawing">
+              <img src="assets/isogu-user-journey.webp?v=3" alt="User journey drawing. Users want a pick-me-up drink (a girl daydreams about an iced matcha), but café drinks cost a ton (a menu: matcha $9). So they try making it at home (scooping powder into a bowl on a scale), but making and storage take forever (a fridge, sink and a drawer full of tools), and they lose precious time (a stopwatch)." width="2660" height="846" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <p class="uj-end" data-reveal>Making matcha can be quicker and cheaper.</p>
         </section>
 
         <!-- research: what's out there already, and what isogu has to do -->
@@ -473,9 +498,14 @@
           </div>
         </section>
 
-        <!-- ideation: sketchbook pages, then the ideas taken digital -->
+        <!-- ideation: title + Sam's line side by side (like her portfolio_201 page), then the sketch sheet, then the ideas taken digital -->
         <section class="case-section">
-          <h2 class="case-heading vp" data-from="700" data-to="900" data-radius="140" data-pull="0.05">ideation</h2>
+          <div class="board-head">
+            <h2 class="case-heading vp" data-from="700" data-to="900" data-radius="140" data-pull="0.05">ideation</h2>
+            <div class="uj-text" data-reveal>
+              <p>Based on the criteria for success, I sketched out various solutions that aimed to improve efficiency and storage without sacrificing the fun of making matcha.</p>
+            </div>
+          </div>
 
           <figure class="case-paper" data-reveal>
             <button class="sketch-paper" type="button" data-zoom aria-label="Enlarge the sketch sheet">
@@ -547,15 +577,16 @@
           <!-- testing photos: hands trying the cardboard prototypes -->
           <div class="case-block case-testing">
             <h3 class="case-sub">testing</h3>
+            <p class="case-lead" data-reveal>To obtain feedback on each prototype and gauge which one I would take to the final stage of manufacturing, I had 5 users fill out a sheet, rating the prototypes based on the categories described in the criteria for success.</p>
+            <div class="test-row">
             <div class="test-grid">
               <img src="assets/isogu-testing-1.webp" alt="A tester at a workbench holding the tin prototype's lid in one hand and the tin in the other, next to an open cardboard box" width="1200" height="900" loading="lazy" decoding="async" data-reveal>
-              <img src="assets/isogu-testing-2.webp" alt="A tester holding the tin prototype with its lid on, turning it over to look at it" width="1200" height="900" loading="lazy" decoding="async" data-reveal>
-              <img src="assets/isogu-testing-3.webp" alt="A tester lifting the lid off the tin prototype while another person holds out cupped hands" width="1200" height="900" loading="lazy" decoding="async" data-reveal>
               <img src="assets/isogu-testing-5.webp" alt="A tester tipping the tin prototype's spout into its lid, with the whisk prototype standing on the table" width="1200" height="900" loading="lazy" decoding="async" data-reveal>
-              <img src="assets/isogu-testing-6.webp" alt="A tester holding the lid in one palm and the tin prototype in the other hand" width="1200" height="900" loading="lazy" decoding="async" data-reveal>
               <img src="assets/isogu-testing-7.webp" alt="A tester holding the whisk prototype over an open cardboard box and pushing powder into its top with a scoop" width="1200" height="900" loading="lazy" decoding="async" data-reveal>
-              <img src="assets/isogu-testing-8.webp" alt="A tester pressing a scoop into the top of the whisk prototype at a table" width="1200" height="900" loading="lazy" decoding="async" data-reveal>
               <img src="assets/isogu-testing-9.webp" alt="A tester holding the whisk prototype upright on the table and pushing a wooden scoop into its top" width="1200" height="900" loading="lazy" decoding="async" data-reveal>
+            </div>
+            <!-- the stack of ranking sheets (portfolio_201 p9): just shows the work, not clickable -->
+            <img class="ranking-stack" src="assets/isogu-ranking-sheets.webp" alt="A fanned stack of the five testers' ranking sheets, scoring the tin with spout and the whisk with sieve on each criterion: the tin totals 30, the whisk 25." width="1414" height="828" loading="lazy" decoding="async" data-reveal>
             </div>
           </div>
 
@@ -782,11 +813,11 @@
                cursor becomes a magnifying glass (scroll to zoom, click again or leave to stop).
                Touch: tap opens it full screen. -->
           <figure class="kboard" data-reveal>
+            <figcaption class="kboard-hint"><svg class="hint-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M12.2 12.2 17 17"/></svg><span class="hint-mouse">click the board to look closer · scroll to zoom</span><span class="hint-touch">tap the board to see it full screen</span></figcaption>
             <button class="kboard-pic" type="button" data-big="assets/kove-analysis-board-big.webp" aria-label="Look closer at the form analysis">
               <img src="assets/kove-analysis-board.webp" alt="Form analysis board for both sets. Left, co zen by Nushisa: the shape, colour and texture of its handles, bowl, prongs and blade, each traced and set beside mood photos, and a synthesis: a safe and cozy product for young users learning to use cutlery. Right, Model 7000 Danube by Janos Megyik: the shape of its bowl, prongs, blade and handles, its colour and texture, and a synthesis: an artistic, sophisticated set kept approachable by its brushed finish" width="2400" height="1553" loading="lazy" decoding="async">
               <span class="mag-lens" aria-hidden="true"></span>
             </button>
-            <figcaption class="kboard-hint"><span class="hint-mouse">click the board to look closer · scroll to zoom</span><span class="hint-touch">tap the board to see it full screen</span></figcaption>
           </figure>
         </section>
 
@@ -954,7 +985,7 @@
         <section class="case-intro" data-reveal>
           <span class="case-num">03</span>
           <div>
-            <p class="case-tags"><span class="kind">solo project</span>Rapid ideation and iteration, concept development, sketching, rendering, Procreate</p>
+            <p class="case-tags"><span class="kind">solo project</span>Toy design, rapid ideation and iteration, concept development, sketching, rendering, Procreate</p>
             <div class="case-desc">
               <p>In this project, I wanted to explore how AI could be integrated into everyday products that help both parents and their children.</p>
               <p><img class="inline-logo" src="assets/nimi-logo-blue.webp" alt="nimi" width="400" height="117"> is a toy camera that encourages kids to play outside while keeping their brains churning. Children can point and shoot at an object, and nimi’s AI helper will tell them its name, building their vocabulary in their native language or a brand new one. For parents, it takes language-teaching off their mountain of parenting tasks.</p>
@@ -1071,10 +1102,55 @@
         </section>
 
         <!-- an honest "still in progress" note: Sam plans to 3D model and render nimi -->
-        <aside class="next-note" data-reveal>
-          <p class="next-label">what’s next</p>
-          <p>This project hasn’t reached its full potential yet! Next, I’ll be 3D modeling nimi and creating realistic renders, to bring the concept to life and refine its form and details.</p>
-        </aside>
+        <figure class="unfinished" data-reveal><video src="assets/unfinished-work.mp4?v=2" width="1164" height="744" autoplay muted loop playsinline aria-hidden="true"></video><figcaption>i'll keep working on this project! next up: bringing nimi to life through 3d modeling and rendering</figcaption></figure>
+
+        <nav class="case-end" aria-label="more work">
+          <a class="case-link" href="#work">← back to work</a>
+          <a class="case-link case-link--next" href="#medmory"><span class="case-link-label">next project</span><span class="case-link-name">medmory →</span></a>
+        </nav>
+        <p class="made-with">designed by me, built with claude code</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- medmory (04): in, but not fully detailed yet (Sam's "unfinished work" drawing on the page) -->
+  <div class="view view--project" id="medmory-view" data-title="medmory" hidden>
+    <main class="case">
+      <header class="case-hero case-hero--medmory">
+        <img class="case-hero-img" src="assets/medmory-hero.webp?v=3" alt="Rendering of medmory, a white tilted pill dispenser with a round screen reading 10:00, your morning dosage is ready, on a pale blue and yellow background" width="2400" height="1600" decoding="async">
+        <h1 class="case-logo medmory-logo"><img src="assets/medmory-logo-sage.webp" alt="medmory" width="1653" height="327" decoding="async"></h1>
+      </header>
+
+      <div class="case-sheet">
+        <section class="case-intro" data-reveal>
+          <span class="case-num">04</span>
+          <div>
+            <p class="case-tags"><span class="kind">solo project</span>Medical device design, rapid ideation and iteration, concept development, sketching, rendering, Procreate</p>
+            <div class="case-desc">
+              <p>As we age, our consumption of medicine increases while our cognitive abilities decline. This causes many elderly people to forget if they’ve had their prescribed medications for the day, leading to risks of both underdoses and overdoses.</p>
+              <p>To solve this, medmory aims to remove the hassle and stress of remembering, instead doing it for the user based on pre-set times and ensuring they get the treatment they need.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sam's walkthrough poster: parts, how it works, the device, how to use it.
+             Wide like the sketch sheets; mouse = magnifying glass, touch = full screen -->
+        <section class="case-section">
+          <h2 class="case-heading vp" data-from="700" data-to="900" data-radius="140" data-pull="0.05">walkthrough</h2>
+          <figure class="kboard case-paper mm-walk" data-reveal>
+            <figcaption class="kboard-hint"><svg class="hint-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M12.2 12.2 17 17"/></svg><span class="hint-mouse">click to look closer · scroll to zoom</span><span class="hint-touch">tap to see it full screen</span></figcaption>
+            <button class="kboard-pic" type="button" data-big="assets/medmory-walkthrough-big.webp" aria-label="Look closer at the walkthrough">
+              <img src="assets/medmory-walkthrough.webp" alt="medmory walkthrough. Exploded view: the main body houses motors to rotate the pillbox and push containers up into the lid; a removable pillbox, refilled when needed, rotates when dosage time arrives; a motorized latch locks when it’s not time for a refill; the lid is the only point of contact for the user. How it works: 01 when the set dosage time arrives, the pillbox rotates to a new compartment; 02 each compartment has a movable base, which is pushed up into the lid for users to access. The device: a display only screen, dosage times editable only via the mobile app so the caregiver stays in control; USB-C charging and a power button. Using it: 01 the user lightly presses a small button; 02 the lid pops open so they can take their medicine" width="2000" height="3091" loading="lazy" decoding="async">
+              <span class="mag-lens" aria-hidden="true"></span>
+            </button>
+          </figure>
+        </section>
+
+        <!-- Sam's "unfinished work" drawing (a treasure chest, bubbles rising): for a project that's in but not fully detailed yet -->
+        <figure class="unfinished" data-reveal>
+          <video src="assets/unfinished-work.mp4?v=2" width="1164" height="744" autoplay muted loop playsinline aria-hidden="true"></video>
+          <figcaption>working hard to make this more awesome. i can't wait for you to see it!</figcaption>
+        </figure>
 
         <nav class="case-end" aria-label="more work">
           <a class="case-link" href="#work">← back to work</a>
@@ -1084,6 +1160,7 @@
       </div>
     </main>
   </div>
+
 
   <!-- isogu concept evaluation matrix: opened in the lightbox by the
        "view concept evaluation matrix" button. 0 = existing products (baseline). -->
@@ -1161,6 +1238,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="script.js?v=20261208"></script>
+  <script src="script.js?v=20261216b"></script>
 </body>
 </html>

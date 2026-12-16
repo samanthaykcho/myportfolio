@@ -550,10 +550,11 @@ requestAnimationFrame(updateVideoBlur);
 
     const t = e.target instanceof Element ? e.target : null;
     const inText = !!t?.closest(TEXT);
-    const onSheet = !!t?.closest(".contents, .case-sheet, .matrix, .case-index, .case-hero--light"); // the white sheets + light hero photos (isogu's hero keeps the white cursor: Sam's call)
+    const onSheet = !!t?.closest(".contents, .case-sheet, .matrix, .case-index, .case-hero--light, .case-hero--medmory"); // the white sheets + light hero photos (isogu's hero keeps the white cursor: Sam's call)
     cursor.classList.toggle("hover", !!t?.closest(CLICKABLE));
     cursor.classList.toggle("text", inText);
     cursor.classList.toggle("light", onSheet);
+    cursor.classList.toggle("mag", !!t?.closest(".kboard-pic") && !t.closest(".kboard-pic.magnifying"));   // a magnifying glass over the boards
     cursor.classList.add("shown");
 
     // Only over the video, and only now and then.

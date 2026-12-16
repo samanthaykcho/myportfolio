@@ -2810,3 +2810,165 @@ html.hm-intro-go .hm-scroll { animation: hm-rise 600ms var(--ease-out) 1800ms fo
 @media (min-width: 721px) and (max-width: 1199px) {
   .case-paper { --pp-w: min(1000px, 94vw); }
 }
+
+/* isogu user journey: Sam's drawing on white, under the context takeaway (no shadow: it sits on the sheet) */
+.case-journey { margin-top: 10vh; }
+.case-journey .sketch-paper img { box-shadow: none; }
+@media (max-width: 720px) { .case-journey { margin-top: 5vh; } }
+
+/* ---------- medmory (04, 2026-12-15) ---------- */
+/* (2026-12-16, Sam) two cards per row on anything wider than a phone */
+@media (min-width: 721px) {
+  .projects { --card: max(calc((min(1300px, 88vw) - 14vw) / 3), 260px); width: auto; grid-template-columns: repeat(2, var(--card)); justify-content: center; column-gap: 7vw; row-gap: 7vh; }
+}
+/* the device leans out of its frame (shadow removed); positions in % of the frame,
+   which is a 1200px square crop of the hero at x560 y200; the rim pokes out to the right */
+.cutout--medmory { left: -3.667%; top: 1.917%; width: 117.750%; }
+
+/* hero (2026-12-16): Sam's new render (2400×1600, device smaller with room below); her
+   baked-in name was painted out and the name is laid back on top as her logo PNG in
+   #B8D0BF (recoloured + upscaled 3× so it stays crisp), centred under the device where
+   she put it: x 29.7%, y 75.75%, 43.1% wide, in the image's own coordinates (W = its
+   on-screen width under cover, centred) */
+.case-hero--medmory {
+  --hh: max(100vh, 520px);
+  --W: max(100vw, calc(var(--hh) * 1.5));
+  background: #dcf0f7;
+}
+.case-hero--medmory .case-hero-img { object-position: 50% 50%; }
+.medmory-logo {
+  left: calc(50% - 0.2029 * var(--W));
+  right: auto;
+  top: calc(var(--hh) / 2 + 0.1717 * var(--W));
+  width: calc(0.4313 * var(--W));
+  margin: 0;
+}
+/* phones: the render's middle (150vw wide) under the nav, the name in the same spot */
+@media (max-width: 720px) {
+  .case-hero--medmory { --W: 150vw; --hh: calc(var(--W) / 1.5); height: calc(var(--hh) + 64px); min-height: 0; }
+  .case-hero--medmory .case-hero-img {
+    inset: auto; bottom: 0; left: 50%; width: var(--W); height: var(--hh); transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%);
+    mask-image: linear-gradient(to bottom, transparent, #000 8%);
+  }
+  .medmory-logo { top: calc(64px + 0.7575 * var(--hh)); }
+}
+
+/* ---------- "unfinished work": Sam's chest drawing + caption, for projects not fully written up ---------- */
+.unfinished { width: min(560px, 88vw); margin: 10vh auto 0; text-align: center; }
+.unfinished video { display: block; width: min(280px, 70%); height: auto; margin: 0 auto; }
+.unfinished figcaption { margin-top: 1rem; font-size: 1.05rem; line-height: 1.5; font-weight: 500; }
+.unfinished + .case-end { margin-top: 12vh; }
+
+/* ---- isogu user journey, laid out like Sam's board: title beside the problem + "how can
+   we" question, then her drawing (captions are in the image), then the conclusion ---- */
+.case-uj .uj-head { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.6rem; margin-bottom: 3vh; }
+.case-uj .uj-head .case-heading { margin: 0; white-space: nowrap; }
+.uj-text p { margin: 0; font-size: 1rem; line-height: 1.45; }
+.uj-text p + p { margin-top: 0.8rem; }
+.uj-hcw { font-weight: 600; }
+.uj-hcw em { font-style: normal; color: var(--blue); }
+.case-uj .case-journey { margin-top: 0; }
+.uj-end { margin: 4vh 0 0; text-align: center; font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 500; }
+@media (min-width: 721px) {
+  /* the title row spans the same width as the drawing */
+  .case-uj .uj-head {
+    --pp-w: max(var(--col), min(1000px, 100vw - 400px));
+    width: var(--pp-w);
+    margin-left: calc((100% - var(--pp-w)) / 2);
+  }
+}
+@media (min-width: 721px) and (max-width: 1199px) {
+  .case-uj .uj-head { --pp-w: min(1000px, 94vw); }
+}
+@media (max-width: 720px) {
+  .case-uj .uj-head { grid-template-columns: 1fr; row-gap: 1.2rem; }
+  .uj-end { margin-top: 3vh; }
+}
+
+/* section titles in capitals (Sam, 2026-12-15) */
+.case-heading { text-transform: uppercase; letter-spacing: 0.01em; }
+
+/* board-style title rows (Sam's portfolio_201 pages, 2026-12-15): a heavy, tight, crisp
+   capital title with its text beside it, the row as wide as the picture under it */
+.board-head { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.6rem; margin-bottom: 3vh; }
+.board-head .case-heading {
+  margin: 0; white-space: nowrap;
+  filter: none;                                  /* crisp, like her file (no rounding) */
+  font-size: clamp(2.4rem, 3.9vw, 3.4rem);
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+}
+.board-head .uj-text { max-width: 34rem; }
+.board-head .uj-text p { font-size: 0.95rem; line-height: 1.35; }
+@media (min-width: 721px) {
+  .board-head {
+    --pp-w: max(var(--col), min(1000px, 100vw - 400px));
+    width: var(--pp-w);
+    margin-left: calc((100% - var(--pp-w)) / 2);
+  }
+}
+@media (min-width: 721px) and (max-width: 1199px) {
+  .board-head { --pp-w: min(1000px, 94vw); }
+}
+@media (max-width: 720px) {
+  .board-head { grid-template-columns: 1fr; row-gap: 1rem; }
+  .board-head .case-heading { font-size: clamp(2.2rem, 11vw, 3rem); }
+}
+
+/* one title style and one text size across every section (Sam, 2026-12-15): every
+   section title gets the crisp, tight capitals from her portfolio_201 file, and the
+   board rows' text matches the lead text everywhere else */
+.case .case-heading {
+  filter: none;
+  font-size: clamp(2.4rem, 3.9vw, 3.4rem);
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+}
+.board-head .uj-text p, .uj-end { font-size: 1.05rem; line-height: 1.6; font-weight: 500; }
+.board-head .uj-text p.uj-hcw { font-weight: 700; }
+@media (max-width: 720px) {
+  .case .case-heading { font-size: clamp(2.2rem, 11vw, 3rem); }
+  .board-head .uj-text p, .uj-end { font-size: 1.1rem; line-height: 1.5; }
+}
+
+/* isogu testing: 4 photos (2×2) beside Sam's fanned stack of the 5 testers' ranking sheets
+   (from her PDF; small, not clickable: it just shows the work was done) */
+.test-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: center; }
+.test-row .test-grid { grid-template-columns: 1fr 1fr; }
+.ranking-stack { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) {
+  .test-row { grid-template-columns: 1fr; gap: 1.4rem; }
+  .ranking-stack { width: 85%; margin: 0 auto; }
+}
+
+/* solo / group pill: sits in the title row right after the number, so it no longer covers the photo (Sam, 2026-12-16) */
+.projects .head .tab {
+  position: static; translate: none;
+  margin: 0 auto 0 0.7rem;
+  align-self: center;
+}
+
+/* medmory walkthrough (2026-12-16): Sam's tall poster, as wide as the reading
+   column (Sam: wider was too big); the magnifying glass is how to read the small labels */
+@media (min-width: 721px) {
+  .case-paper.mm-walk { --pp-w: var(--col); }
+}
+
+/* the "look closer" hint sits above the board, heavier, with a little glass icon,
+   so people notice the tool before they scroll past (Sam, 2026-12-16) */
+.kboard-hint {
+  margin: 0 0 0.9rem; display: flex; justify-content: center; align-items: center; gap: 0.45rem;
+  font-size: 0.95rem; font-weight: 700; opacity: 1; color: var(--blue);
+}
+.hint-icon { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; flex: none; }
+
+/* custom cursor over a board: the bubble grows a handle and becomes a magnifying glass */
+.cursor-bubble::before {
+  content: ""; position: absolute; left: 88%; top: 88%;
+  width: 0; height: 2.5px; border-radius: 2px; background: var(--blue);
+  transform-origin: 0 50%; rotate: 45deg;
+  transition: width 0.3s var(--ease-out);
+}
+.cursor.mag .cursor-bubble { width: 30px; height: 30px; border-width: 2.5px; }
+.cursor.mag .cursor-bubble::before { width: 14px; }
