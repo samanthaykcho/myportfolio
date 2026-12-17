@@ -2972,3 +2972,10 @@ html.hm-intro-go .hm-scroll { animation: hm-rise 600ms var(--ease-out) 1800ms fo
 }
 .cursor.mag .cursor-bubble { width: 30px; height: 30px; border-width: 2.5px; }
 .cursor.mag .cursor-bubble::before { width: 14px; }
+
+/* project intro (2026-12-16, Sam): the skills line steps back (lighter grey, a touch
+   smaller) so the description underneath reads as the main text; the pill stays as it was */
+.case .case-tags { color: rgba(17, 17, 17, 0.58); font-size: 0.92rem; }
+.case .case-tags .kind { color: #111; font-size: 0.8rem; }
+/* medmory's wordmark inside its description (like nimi's): a touch smaller, baseline on the text's */
+.inline-logo--medmory { height: 0.98em; vertical-align: -0.2em; margin: 0 0.05em; }
