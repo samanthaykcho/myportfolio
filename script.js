@@ -859,6 +859,7 @@ async function showContact(animate) {
 }
 
 function route(hash, fromHistory, animate = true) {
+  trackView(hash);
   const page = pages[hash];
   if (page) {
     if (current === page) lenis.scrollTo(0);    // already there: glide back to the top
@@ -866,6 +867,29 @@ function route(hash, fromHistory, animate = true) {
   }
   else if (hash === "#contact") showContact(animate);
   else showHome(hash, fromHistory, animate);
+}
+
+// Analytics: every view lives in index.html, so Google would count one page.
+// Each move to another view tells Tag Manager about a "virtual" page instead
+// (…/myportfolio/isogu, /about, /contact, / for home). A GA4 page_view tag in
+// Tag Manager listens for the "virtual_page_view" event. The first page load is
+// already counted by Tag Manager itself, so only moves after that are sent.
+let lastTracked = null;
+function trackView(hash) {
+  const name = pages[hash] ? (pages[hash] === aboutView ? "about" : pages[hash].dataset.title)
+             : hash === "#contact" ? "contact" : "";
+  if (name === lastTracked) return;
+  const first = lastTracked === null;
+  lastTracked = name;
+  if (first) return;
+  const base = location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "virtual_page_view",
+    page_location: location.origin + base + name,
+    page_path: base + name,
+    page_title: name ? `${name} – samantha cho` : "samantha cho",
+  });
 }
 
 // nav links, the ray icon, project cards: change the URL and slide, without reloading
@@ -891,6 +915,7 @@ window.addEventListener("popstate", () => { if (!busy) route(location.hash, true
 
 // opened directly at a page (e.g. index.html#about, #isogu, or the old about.html link)
 if (pages[location.hash] || location.hash === "#contact") route(location.hash, false, false);
+else trackView(location.hash);   // landed on home: remember it as the starting view
 markCurrent();
 updateNav();
 
